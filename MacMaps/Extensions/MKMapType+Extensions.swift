@@ -17,7 +17,7 @@ extension MKCoordinateRegion: @retroactive Equatable {
     }
 }
 
-extension MKMapType: Identifiable {
+extension MKMapType: @retroactive Identifiable {
 
     // Identifiable
     public var id: Self { self }
