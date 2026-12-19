@@ -36,6 +36,8 @@ class LocationManager {
             } catch {
                 print("Location error: \(error)")
             }
+            guard !Task.isCancelled else { return } // stop() already reset state
+            monitoringTask = nil
             isMonitoringLocation = false
         }
     }
