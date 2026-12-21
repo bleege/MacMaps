@@ -29,6 +29,8 @@ class LocationManager {
             do {
                 for try await update in CLLocationUpdate.liveUpdates() {
                     guard !Task.isCancelled else { break }
+                    // liveUpdates() never ends on denial, so stop here to reset the button state
+                    if update.authorizationDenied || update.authorizationDeniedGlobally { break }
                     if let location = update.location {
                         currentCoordinate = location.coordinate
                     }
