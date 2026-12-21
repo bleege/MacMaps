@@ -133,9 +133,7 @@ class MapContentViewModel {
     var searchSuggestions = [CLPlacemark]()
 
     var searchResultPlacemark: CLPlacemark?
-        
-    let searchCancelledPublisher = PassthroughSubject<Bool, Never>()
-        
+
     private var cancellables = Set<AnyCancellable>()
     
     private let geocoder = CLGeocoder()

@@ -5,7 +5,6 @@
 //  Created by Brad Leege on 12/5/21.
 //
 
-import Combine
 import MapKit
 import SwiftUI
 
@@ -13,11 +12,6 @@ struct MapContentView: View {
 
     @State
     private var viewModel = MapContentViewModel()
-    
-    // Map Vendors
-    private let appleMapView = AppleMapsView()
-    private let googleMapsView = GoogleMapsView()
-    private let mapboxMapView = MapboxMapsView()
     
     @Environment(\.isSearching) private var isSearching: Bool
     
@@ -40,19 +34,8 @@ struct MapContentView: View {
             .onChange(of: viewModel.searchQuery) { _, newValue in
                 if newValue.isEmpty && !isSearching {
                     print("Search is cancelled")
-                    viewModel.searchCancelledPublisher.send(true)
+                    viewModel.searchResultPlacemark = nil
                 }
-            }
-            .onChange(of: viewModel.mapRegion) { _, newValue in
-                handleMapRegionChange(newValue)
-            }
-            .onChange(of: viewModel.selectedAppleMapType, handleAppleMapTypeChange)
-            .onChange(of: viewModel.selectedMapboxMapStyle, handleMapboxStyleChange)
-            .onChange(of: viewModel.selectedGoogleMapStyle, handleGoogleStyleChange)
-            .onChange(of: viewModel.showUserLocation, handleUserLocationChange)
-            .onChange(of: viewModel.searchResultPlacemark, handleSearchResultChange)
-            .onReceive(viewModel.searchCancelledPublisher) { _ in
-                handleSearchCancelled()
             }
     }
 
@@ -60,76 +43,20 @@ struct MapContentView: View {
     private var mapContent: some View {
         switch viewModel.mapVendor {
         case .appleMaps:
-            appleMapView
+            AppleMapsView(region: viewModel.mapRegion,
+                          mapType: viewModel.selectedAppleMapType,
+                          placemark: viewModel.searchResultPlacemark,
+                          showsUserLocation: viewModel.showUserLocation)
         case .mapbox:
-            mapboxMapView
+            MapboxMapsView(center: viewModel.mapRegion.center,
+                           style: viewModel.selectedMapboxMapStyle,
+                           placemark: viewModel.searchResultPlacemark,
+                           showsUserLocation: viewModel.showUserLocation)
         case .googleMaps:
-            googleMapsView
-        }
-    }
-
-    private func handleMapRegionChange(_ newValue: MKCoordinateRegion) {
-        switch viewModel.mapVendor {
-        case .appleMaps:
-            appleMapView.mapView.region = newValue
-        case .mapbox:
-            mapboxMapView.setCenter(newValue.center)
-        case .googleMaps:
-            googleMapsView.setCenter(newValue.center)
-        }
-    }
-
-    private func handleAppleMapTypeChange(_: MKMapType, _ newValue: MKMapType) {
-        appleMapView.mapView.mapType = newValue
-    }
-
-    private func handleMapboxStyleChange(_: MapContentViewModel.MapboxStyles, _ newValue: MapContentViewModel.MapboxStyles) {
-        mapboxMapView.changeMapStyle(newValue)
-    }
-
-    private func handleGoogleStyleChange(_: MapContentViewModel.GoogleMapStyles, _ newValue: MapContentViewModel.GoogleMapStyles) {
-        googleMapsView.changeMapStyle(newValue)
-    }
-
-    private func handleUserLocationChange(_: Bool, _ newValue: Bool) {
-        switch viewModel.mapVendor {
-        case .appleMaps:
-            appleMapView.mapView.showsUserLocation = newValue
-        case .mapbox:
-            if newValue {
-                mapboxMapView.showUserLocation(viewModel.mapRegion.center)
-            } else {
-                mapboxMapView.hideUserLocation()
-            }
-        case .googleMaps:
-            if newValue {
-                googleMapsView.showUserLocation(viewModel.mapRegion.center)
-            } else {
-                googleMapsView.hideUserLocation()
-            }
-        }
-    }
-
-    private func handleSearchResultChange(_: CLPlacemark?, _ newValue: CLPlacemark?) {
-        guard let placemark = newValue else { return }
-        switch viewModel.mapVendor {
-        case .appleMaps:
-            appleMapView.showMarker(placemark)
-        case .mapbox:
-            mapboxMapView.showMarker(placemark)
-        case .googleMaps:
-            googleMapsView.showMarker(placemark)
-        }
-    }
-
-    private func handleSearchCancelled() {
-        switch viewModel.mapVendor {
-        case .appleMaps:
-            appleMapView.clearMarker()
-        case .mapbox:
-            mapboxMapView.clearMarker()
-        case .googleMaps:
-            googleMapsView.clearMarker()
+            GoogleMapsView(center: viewModel.mapRegion.center,
+                           style: viewModel.selectedGoogleMapStyle,
+                           placemark: viewModel.searchResultPlacemark,
+                           showsUserLocation: viewModel.showUserLocation)
         }
     }
 

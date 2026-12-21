@@ -11,89 +11,36 @@ import WebKit
 import CoreLocation
 
 struct GoogleMapsView: NSViewRepresentable {
-    
-    private let webView: WKWebView = {
-        let web = WKWebView()
-        web.translatesAutoresizingMaskIntoConstraints = false
-        return web
-    }()
-    
-    private let googleMapsWebViewDelegate = GoogleMapsWebViewDelegate()
-        
-    init() {
-        googleMapsWebViewDelegate.delegate = self
-        webView.navigationDelegate = googleMapsWebViewDelegate
-    }
-    
-    func makeNSView(context: Context) -> some NSView {
-        let view = NSView()
 
-        view.addSubview(webView)
-        
-        NSLayoutConstraint.activate([
-            webView.topAnchor.constraint(equalTo: view.topAnchor),
-            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
-        
-        return view
-    }
-    
-    func updateNSView(_ nsView: NSViewType, context: Context) {
+    var center: CLLocationCoordinate2D
+    var style: MapContentViewModel.GoogleMapStyles
+    var placemark: CLPlacemark?
+    var showsUserLocation: Bool
+
+    func makeCoordinator() -> Coordinator { Coordinator(loadedStyle: style) }
+
+    func makeNSView(context: Context) -> WKWebView {
+        let webView = WKWebView()
+        webView.navigationDelegate = context.coordinator
+
         if let filePath = Bundle.main.path(forResource: "google-maps", ofType: "html"),
            let googleApiKey = Bundle.main.object(forInfoDictionaryKey: "GOOGLE_MAPS_KEY") as? String {
             do {
-                let fileContents = try String(contentsOfFile: filePath)
-                let contentToLoad = fileContents.replacingOccurrences(of: "GOOGLE_MAPS_KEY", with: googleApiKey)
+                let contentToLoad = try String(contentsOfFile: filePath)
+                    .replacingOccurrences(of: "GOOGLE_MAPS_KEY", with: googleApiKey)
+                    .replacingOccurrences(of: "GOOGLE_MAP_TYPE", with: style.styleURL)
                 webView.loadHTMLString(contentToLoad, baseURL: nil)
             } catch {
                 print("Error loading Google Maps HTML: \(error)")
             }
         }
-    }
-    
-    func changeMapStyle(_ mapStyle: MapContentViewModel.GoogleMapStyles) {
-        print("\(#function) - mapStyle = \(mapStyle); styleURL = \(mapStyle.styleURL)")
-        let javaScript = "changeStyle('\(mapStyle.styleURL)');"
-        webView.evaluateJavaScript(javaScript, completionHandler: nil)
-    }
-    
-    func setCenter(_ center: CLLocationCoordinate2D) {
-        print("\(#function) - center = \(center)")
-        let javaScript = "setCenter(\(center.latitude), \(center.longitude));"
-        webView.evaluateJavaScript(javaScript)
-    }
-    
-    func setZoom(_ zoom: Int) {
-        print("\(#function) - zoom = \(zoom)")
-        let javaScript = "setZoom(\(zoom));"
-        webView.evaluateJavaScript(javaScript)
+
+        return webView
     }
 
-    func showMarker(_ placemark: CLPlacemark) {
-        print("\(#function) - placemark = \(placemark)")
-        guard let coordinate = placemark.location?.coordinate else { return }
-        let javaScript = "addMarker(\(coordinate.latitude), \(coordinate.longitude));"
-        webView.evaluateJavaScript(javaScript)
-    }
-    
-    func clearMarker() {
-        print("\(#function)")
-        let javaScript = "clearMarker();"
-        webView.evaluateJavaScript(javaScript)
+    func updateNSView(_ webView: WKWebView, context: Context) {
+        context.coordinator.latest = self
+        context.coordinator.apply(to: webView)
     }
 
-    func showUserLocation(_ location: CLLocationCoordinate2D) {
-        print("\(#function) - location = \(location)")
-        let javaScript = "showUserLocation(\(location.latitude), \(location.longitude));"
-        webView.evaluateJavaScript(javaScript)
-    }
-    
-    func hideUserLocation() {
-        print("\(#function)")
-        let javaScript = "hideUserLocation();"
-        webView.evaluateJavaScript(javaScript)
-    }
-    
 }
