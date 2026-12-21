@@ -43,20 +43,22 @@ struct MapContentView: View {
     private var mapContent: some View {
         switch viewModel.mapVendor {
         case .appleMaps:
-            AppleMapsView(region: viewModel.mapRegion,
+            AppleMapsView(region: $viewModel.mapRegion,
                           mapType: viewModel.selectedAppleMapType,
                           placemark: viewModel.searchResultPlacemark,
                           showsUserLocation: viewModel.showUserLocation)
         case .mapbox:
-            MapboxMapsView(center: viewModel.mapRegion.center,
+            MapboxMapsView(region: $viewModel.mapRegion,
                            style: viewModel.selectedMapboxMapStyle,
                            placemark: viewModel.searchResultPlacemark,
-                           showsUserLocation: viewModel.showUserLocation)
+                           showsUserLocation: viewModel.showUserLocation,
+                           userLocation: viewModel.userLocation)
         case .googleMaps:
-            GoogleMapsView(center: viewModel.mapRegion.center,
+            GoogleMapsView(region: $viewModel.mapRegion,
                            style: viewModel.selectedGoogleMapStyle,
                            placemark: viewModel.searchResultPlacemark,
-                           showsUserLocation: viewModel.showUserLocation)
+                           showsUserLocation: viewModel.showUserLocation,
+                           userLocation: viewModel.userLocation)
         }
     }
 

@@ -11,7 +11,7 @@ import CoreLocation
 
 struct AppleMapsView: NSViewRepresentable {
 
-    var region: MKCoordinateRegion
+    @Binding var region: MKCoordinateRegion
     var mapType: MKMapType
     var placemark: CLPlacemark?
     var showsUserLocation: Bool

@@ -13,11 +13,14 @@ extension AppleMapsView {
     final class Coordinator: NSObject, MKMapViewDelegate {
 
         private var applied: AppleMapsView?
+        // Kept separately: `region` is a Binding, so applied.region would read the live value, not what was applied.
+        private var appliedRegion: MKCoordinateRegion?
         private let marker = MKPointAnnotation()
 
         /// Pushes only the values that changed since the last update into the map.
         func apply(_ new: AppleMapsView, to mapView: MKMapView) {
-            if new.region != applied?.region {
+            if new.region != appliedRegion {
+                appliedRegion = new.region
                 mapView.region = new.region
             }
             if new.mapType != applied?.mapType {
@@ -27,22 +30,13 @@ extension AppleMapsView {
                 mapView.showsUserLocation = new.showsUserLocation
             }
             if new.placemark !== applied?.placemark {
+                mapView.removeAnnotation(marker)
                 if let coordinate = new.placemark?.location?.coordinate {
-                    showMarker(at: coordinate, on: mapView)
-                } else {
-                    mapView.removeAnnotation(marker)
+                    marker.coordinate = coordinate
+                    mapView.addAnnotation(marker)
                 }
             }
             applied = new
-        }
-
-        private func showMarker(at coordinate: CLLocationCoordinate2D, on mapView: MKMapView) {
-            mapView.removeAnnotations(mapView.annotations.filter { !($0 is MKUserLocation) })
-            marker.coordinate = coordinate
-            mapView.addAnnotation(marker)
-            mapView.setRegion(MKCoordinateRegion(center: coordinate,
-                                                 latitudinalMeters: 100000,
-                                                 longitudinalMeters: 100000), animated: true)
         }
 
         // MARK: - MKMapViewDelegate
@@ -60,6 +54,14 @@ extension AppleMapsView {
             pin?.displayPriority = .required
 
             return pin
+        }
+
+        func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {
+            guard let applied else { return }
+            // Record it as applied first so the binding update doesn't push the region back into the map.
+            let region = mapView.region
+            appliedRegion = region
+            DispatchQueue.main.async { applied.region = region } // may be called mid view update
         }
 
     }

@@ -6,36 +6,42 @@
 //
 
 import Foundation
+import MapKit
 import WebKit
 
 extension MapboxMapsView {
 
-    final class Coordinator: NSObject, WKNavigationDelegate {
+    final class Coordinator: NSObject, WKScriptMessageHandler {
 
         var latest: MapboxMapsView?
         private var applied: MapboxMapsView?
+        // Kept separately: `region` is a Binding, so applied.region would read the live value, not what was applied.
+        private var appliedRegion: MKCoordinateRegion
         private let loadedStyle: MapContentViewModel.MapboxStyles
         private var isLoaded = false
 
-        init(loadedStyle: MapContentViewModel.MapboxStyles) {
+        init(loadedStyle: MapContentViewModel.MapboxStyles, loadedRegion: MKCoordinateRegion) {
             self.loadedStyle = loadedStyle
+            self.appliedRegion = loadedRegion
         }
 
         /// Pushes only the values that changed since the last update into the page.
-        /// JavaScript calls are dropped before the page loads, so wait for `didFinish`.
+        /// JavaScript calls are dropped before the map exists, so wait for its 'ready' message.
         func apply(to webView: WKWebView) {
             guard isLoaded, let new = latest else { return }
 
             if new.style != (applied?.style ?? loadedStyle) {
                 webView.evaluateJavaScript("changeStyle('\(new.style.styleURL)');")
             }
-            if new.center != applied?.center {
-                webView.evaluateJavaScript("changeCenter(\(new.center.latitude), \(new.center.longitude));")
+            if new.region != appliedRegion {
+                appliedRegion = new.region
+                webView.evaluateJavaScript("setBounds(\(new.region.jsBounds));")
             }
-            if new.showsUserLocation != (applied?.showsUserLocation ?? false) {
-                webView.evaluateJavaScript(new.showsUserLocation
-                    ? "showUserLocation(\(new.center.latitude), \(new.center.longitude));"
-                    : "hideUserLocation();")
+            let wasShowingLocation = applied?.showsUserLocation ?? false
+            if new.showsUserLocation && (!wasShowingLocation || new.userLocation != applied?.userLocation) {
+                webView.evaluateJavaScript("showUserLocation(\(new.userLocation.latitude), \(new.userLocation.longitude));")
+            } else if !new.showsUserLocation && wasShowingLocation {
+                webView.evaluateJavaScript("hideUserLocation();")
             }
             if new.placemark !== applied?.placemark {
                 if let coordinate = new.placemark?.location?.coordinate {
@@ -47,11 +53,22 @@ extension MapboxMapsView {
             applied = new
         }
 
-        // MARK: - WKNavigationDelegate
+        // MARK: - WKScriptMessageHandler
 
-        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            isLoaded = true
-            apply(to: webView)
+        func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+            guard let body = message.body as? [String: Any] else { return }
+            switch body["type"] as? String {
+            case "ready":
+                isLoaded = true
+                if let webView = message.webView { apply(to: webView) }
+            case "region":
+                guard let region = MKCoordinateRegion(bounds: body) else { return }
+                // Record it as applied first so the binding update doesn't push the region back into the page.
+                appliedRegion = region
+                latest?.region = region
+            default:
+                break
+            }
         }
 
     }

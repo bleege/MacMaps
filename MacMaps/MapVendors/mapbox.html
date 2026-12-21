@@ -19,24 +19,44 @@ body { margin: 0; padding: 0; }
     const map = new mapboxgl.Map({
         container: 'map', // container ID
         style: 'MAPBOX_STYLE_URL', // replaced by MapboxMapsView
-        center: [-74.5, 40], // starting position [lng, lat]
-        zoom: 9 // starting zoom
+        bounds: toBounds(INITIAL_BOUNDS) // replaced by MapboxMapsView: the shared camera
     });
     
     const marker = new mapboxgl.Marker()
-    
-    function changeStyle(styleURL) {
-        map.setStyle(styleURL)
+
+    // [lat, lon] while the location circle is shown, so it can be re-drawn after a style change
+    var userLocation = null;
+
+    // Messages to MapboxMapsView: 'ready' once the map takes commands, 'region' after every camera move
+    function post(message) {
+        window.webkit.messageHandlers.map.postMessage(message);
+    }
+    map.on('load', () => post({ type: 'ready' }));
+    map.on('moveend', () => {
+        const b = map.getBounds();
+        post({ type: 'region', north: b.getNorth(), south: b.getSouth(), east: b.getEast(), west: b.getWest() });
+    });
+    // Fires on first load and after every setStyle, which drops our layers
+    map.on('style.load', () => {
+        if (userLocation) drawUserLocation();
+    });
+
+    function toBounds(north, south, east, west) {
+        return [[west, south], [east, north]];
+    }
+
+    function setBounds(north, south, east, west) {
+        map.fitBounds(toBounds(north, south, east, west), { padding: 0, animate: false });
     }
     
-    function changeCenter(lat, lon) {
-        map.setCenter([lon, lat])
+    function changeStyle(styleURL) {
+        // No diffing, so 'style.load' always fires and the location circle comes back
+        map.setStyle(styleURL, { diff: false })
     }
     
     function addMarker(lat, lon) {
         marker.setLngLat([lon, lat])
                 .addTo(map);
-        changeCenter(lat, lon)
     }
     
     function clearMarker() {
@@ -44,11 +64,13 @@ body { margin: 0; padding: 0; }
     }
 
     function showUserLocation(lat, lon) {
-        // Sources can't be added until the style has loaded (e.g. right after page load or a style change)
-        if (!map.isStyleLoaded()) {
-            map.once('style.load', () => showUserLocation(lat, lon));
-            return;
-        }
+        userLocation = [lat, lon];
+        // Otherwise the 'style.load' handler draws it once the style is ready
+        if (map.isStyleLoaded()) drawUserLocation();
+    }
+
+    function drawUserLocation() {
+        const [lat, lon] = userLocation;
 
         var center = turf.point([lon, lat]);
             var radius = 0.1;
@@ -99,27 +121,13 @@ body { margin: 0; padding: 0; }
             map.setLayoutProperty("circle-fill", 'visibility', 'visible');
             map.setLayoutProperty("circle-outline", 'visibility', 'visible');
         }
-        
-        changeCenter(lat, lon);
-        
     }
     
     function hideUserLocation() {
-        
-        const visibility = map.getLayoutProperty("circle-fill", 'visibility');
-         
-        // Toggle layer visibility by changing the layout object's visibility property.
-        if (visibility === 'visible') {
-            map.setLayoutProperty("circle-fill", 'visibility', 'none');
-        }
-        
-        const circleOutlineVisibility = map.getLayoutProperty("circle-outline", 'visibility');
-        
-        if (circleOutlineVisibility === 'visible') {
-            map.setLayoutProperty("circle-outline", 'visibility', 'none');
-        }
-
-        
+        userLocation = null;
+        ["circle-fill", "circle-outline"].forEach((id) => {
+            if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none');
+        });
     }
     
 </script>

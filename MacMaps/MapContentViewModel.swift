@@ -115,6 +115,7 @@ class MapContentViewModel {
     
     var mapVendor: MapVendor = .mapbox
 
+    /// The camera, shared by every vendor's map so switching vendors only changes the base map.
     var mapRegion = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 43.07472, longitude: -89.38421),
                                        span: MKCoordinateSpan(latitudeDelta: 0.5, longitudeDelta: 0.5))
 
@@ -127,6 +128,9 @@ class MapContentViewModel {
     var locationButtonImageName = "location.fill"
 
     var showUserLocation = true
+
+    /// Last known user location; kept apart from mapRegion, which is the camera shared by all vendors.
+    var userLocation = CLLocationCoordinate2D(latitude: 43.07472, longitude: -89.38421)
 
     var searchQuery = ""
 
@@ -152,15 +156,26 @@ class MapContentViewModel {
 
     @MainActor
     private func observeLocationState() {
-        withObservationTracking {
-            mapRegion.center = LocationManager.shared.currentCoordinate
-            let isMonitoring = LocationManager.shared.isMonitoringLocation
-            locationButtonImageName = isMonitoring ? "location.fill" : "location.slash.fill"
-            showUserLocation = isMonitoring
+        // Only read inside the tracking closure: touching mapRegion there would make every pan re-run this and snap back.
+        let (coordinate, isMonitoring) = withObservationTracking {
+            (LocationManager.shared.currentCoordinate, LocationManager.shared.isMonitoringLocation)
         } onChange: { [weak self] in
             Task { @MainActor [weak self] in
                 self?.observeLocationState()
             }
+        }
+        if coordinate != userLocation {
+            userLocation = coordinate
+            mapRegion.center = coordinate
+        }
+        locationButtonImageName = isMonitoring ? "location.fill" : "location.slash.fill"
+        showUserLocation = isMonitoring
+    }
+
+    private func showSearchResult(_ placemark: CLPlacemark) {
+        searchResultPlacemark = placemark
+        if let coordinate = placemark.location?.coordinate {
+            mapRegion = MKCoordinateRegion(center: coordinate, latitudinalMeters: 100000, longitudinalMeters: 100000)
         }
     }
     
@@ -196,7 +211,7 @@ class MapContentViewModel {
                 }
                 
                 if let placemark = placemarks?[0] {
-                    self?.searchResultPlacemark = placemark
+                    self?.showSearchResult(placemark)
                 }
                 
             }
@@ -228,7 +243,7 @@ class MapContentViewModel {
                             let placemark = CLPlacemark(location: location,
                                                         name: nil,
                                                         postalAddress: nil)
-                            self?.searchResultPlacemark = placemark
+                            self?.showSearchResult(placemark)
                         default:
                             return
                         }
@@ -259,7 +274,7 @@ class MapContentViewModel {
                     let placemark = CLPlacemark(location: location,
                                                 name: nil,
                                                 postalAddress: nil)
-                    self?.searchResultPlacemark = placemark
+                    self?.showSearchResult(placemark)
                 })
                 .store(in: &cancellables)
         }
