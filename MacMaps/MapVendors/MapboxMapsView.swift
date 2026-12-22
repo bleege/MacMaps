@@ -9,88 +9,108 @@ import Foundation
 import SwiftUI
 import WebKit
 import CoreLocation
+import MapKit
 
 struct MapboxMapsView: NSViewRepresentable {
-     
-    private let webView: WKWebView = {
-        let web = WKWebView()
-        web.translatesAutoresizingMaskIntoConstraints = false
-        return web
-    }()
-    
-    private let mapboxMapsWebViewDelegate = MapboxMapsWebViewDelegate()
-    
-    init() {
-        mapboxMapsWebViewDelegate.delegate = self
-        webView.navigationDelegate = mapboxMapsWebViewDelegate
-    }
-    
-    // MARK: - NSViewRepresentable
-    
-    func makeNSView(context: Context) -> some NSView {
-        let view = NSView()
 
-        view.addSubview(webView)
-        
-        NSLayoutConstraint.activate([
-            webView.topAnchor.constraint(equalTo: view.topAnchor),
-            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
-        
-        return view
-    }
-    
-    func updateNSView(_ nsView: NSViewType, context: Context) {
+    @Binding var region: MKCoordinateRegion
+    var style: MapContentViewModel.MapboxStyles
+    var placemark: CLPlacemark?
+    var showsUserLocation: Bool
+    var userLocation: CLLocationCoordinate2D
+
+    func makeCoordinator() -> Coordinator { Coordinator(loadedStyle: style, loadedRegion: region) }
+
+    func makeNSView(context: Context) -> WKWebView {
+        let configuration = WKWebViewConfiguration()
+        configuration.userContentController.add(context.coordinator, name: "map")
+        let webView = WKWebView(frame: .zero, configuration: configuration)
+
         if let filePath = Bundle.main.path(forResource: "mapbox", ofType: "html"),
            let mapboxAccessToken = Bundle.main.object(forInfoDictionaryKey: "MAPBOX_ACCESS_TOKEN") as? String {
             do {
-                let contents = try String(contentsOfFile: filePath)
-                let contentToLoad = contents.replacingOccurrences(of: "MAPBOX_ACCESS_TOKEN", with: mapboxAccessToken)
+                let contentToLoad = try String(contentsOfFile: filePath, encoding: .utf8)
+                    .replacingOccurrences(of: "MAPBOX_ACCESS_TOKEN", with: mapboxAccessToken)
+                    .replacingOccurrences(of: "MAPBOX_STYLE_URL", with: style.styleURL)
+                    .replacingOccurrences(of: "INITIAL_BOUNDS", with: region.jsBounds)
                 webView.loadHTMLString(contentToLoad, baseURL: nil)
             } catch {
                 print("Error loading Mapbox HTML: \(error)")
             }
         }
-    }
-    
-    // MARK: - Map Functions
-    func changeMapStyle(_ mapStyle: MapContentViewModel.MapboxStyles) {
-        print("\(#function) - mapStyle = \(mapStyle); styleURL = \(mapStyle.styleURL)")
-        let javaScript = "changeStyle('\(mapStyle.styleURL)');"
-        webView.evaluateJavaScript(javaScript, completionHandler: nil)
-    }
-    
-    func setCenter(_ center: CLLocationCoordinate2D) {
-        print("\(#function) - center = \(center)")
-        let javaScript = "changeCenter(\(center.latitude), \(center.longitude));"
-        webView.evaluateJavaScript(javaScript)
-    }
-    
-    func showMarker(_ placemark: CLPlacemark) {
-        print("\(#function) - placemark = \(placemark)")
-        guard let coordinate = placemark.location?.coordinate else { return }
-        let javaScript = "addMarker(\(coordinate.latitude), \(coordinate.longitude));"
-        webView.evaluateJavaScript(javaScript)
-    }
-    
-    func clearMarker() {
-        print("\(#function)")
-        let javaScript = "clearMarker();"
-        webView.evaluateJavaScript(javaScript)
+
+        return webView
     }
 
-    func showUserLocation(_ location: CLLocationCoordinate2D) {
-        print("\(#function) - location = \(location)")
-        let javaScript = "showUserLocation(\(location.latitude), \(location.longitude));"
-        webView.evaluateJavaScript(javaScript)
+    func updateNSView(_ webView: WKWebView, context: Context) {
+        context.coordinator.latest = self
+        context.coordinator.apply(to: webView)
     }
-    
-    func hideUserLocation() {
-        print("\(#function)")
-        let javaScript = "hideUserLocation();"
-        webView.evaluateJavaScript(javaScript)
+
+}
+
+extension MapboxMapsView {
+
+    final class Coordinator: NSObject, WKScriptMessageHandler {
+
+        var latest: MapboxMapsView?
+        private var applied: MapboxMapsView?
+        // Kept separately: `region` is a Binding, so applied.region would read the live value, not what was applied.
+        private var appliedRegion: MKCoordinateRegion
+        private let loadedStyle: MapContentViewModel.MapboxStyles
+        private var isLoaded = false
+
+        init(loadedStyle: MapContentViewModel.MapboxStyles, loadedRegion: MKCoordinateRegion) {
+            self.loadedStyle = loadedStyle
+            self.appliedRegion = loadedRegion
+        }
+
+        /// Pushes only the values that changed since the last update into the page.
+        /// JavaScript calls are dropped before the map exists, so wait for its 'ready' message.
+        func apply(to webView: WKWebView) {
+            guard isLoaded, let new = latest else { return }
+
+            if new.style != (applied?.style ?? loadedStyle) {
+                webView.evaluateJavaScript("changeStyle('\(new.style.styleURL)');")
+            }
+            if new.region != appliedRegion {
+                appliedRegion = new.region
+                webView.evaluateJavaScript("setBounds(\(new.region.jsBounds));")
+            }
+            let wasShowingLocation = applied?.showsUserLocation ?? false
+            if new.showsUserLocation && (!wasShowingLocation || new.userLocation != applied?.userLocation) {
+                webView.evaluateJavaScript("showUserLocation(\(new.userLocation.latitude), \(new.userLocation.longitude));")
+            } else if !new.showsUserLocation && wasShowingLocation {
+                webView.evaluateJavaScript("hideUserLocation();")
+            }
+            if new.placemark !== applied?.placemark {
+                if let coordinate = new.placemark?.location?.coordinate {
+                    webView.evaluateJavaScript("addMarker(\(coordinate.latitude), \(coordinate.longitude));")
+                } else {
+                    webView.evaluateJavaScript("clearMarker();")
+                }
+            }
+            applied = new
+        }
+
+        // MARK: - WKScriptMessageHandler
+
+        func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+            guard let body = message.body as? [String: Any] else { return }
+            switch body["type"] as? String {
+            case "ready":
+                isLoaded = true
+                if let webView = message.webView { apply(to: webView) }
+            case "region":
+                guard let region = MKCoordinateRegion(bounds: body) else { return }
+                // Record it as applied first so the binding update doesn't push the region back into the page.
+                appliedRegion = region
+                latest?.region = region
+            default:
+                break
+            }
+        }
+
     }
 
 }

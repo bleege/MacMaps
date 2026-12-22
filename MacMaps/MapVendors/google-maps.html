@@ -11,31 +11,40 @@
             var marker;
             var locationMarker;
 
+            // Messages to GoogleMapsView: 'ready' once the map takes commands, 'region' after every camera move
+            function post(message) {
+                window.webkit.messageHandlers.map.postMessage(message);
+            }
+
             // Initialize and add the map
             function initMap() {
-                // The location of Uluru
-                const uluru = { lat: -25.344, lng: 131.036 };
-                // The map, centered at Uluru
                 map = new google.maps.Map(document.getElementById("map"), {
-                    zoom: 4,
-                    center: uluru,
+                    mapTypeId: 'GOOGLE_MAP_TYPE', // replaced by GoogleMapsView
+                    isFractionalZoomEnabled: true, // so fitBounds matches the shared camera instead of snapping out a zoom level
                     disableDefaultUI: true
                 });
+                map.fitBounds(toBounds(INITIAL_BOUNDS), 0); // replaced by GoogleMapsView: the shared camera
                 
                 marker = new google.maps.Marker({
-                    position: uluru,
                     map: map,
                     visible: false,
                 });
+
+                map.addListener('idle', () => {
+                    const b = map.getBounds();
+                    if (!b) return;
+                    const ne = b.getNorthEast(), sw = b.getSouthWest();
+                    post({ type: 'region', north: ne.lat(), south: sw.lat(), east: ne.lng(), west: sw.lng() });
+                });
+                post({ type: 'ready' });
             }
-            
-            function setCenter(lat, lon) {
-                const newLoc = { lat: lat, lng: lon };
-                map.setCenter(newLoc);
+
+            function toBounds(north, south, east, west) {
+                return { north: north, south: south, east: east, west: west };
             }
-            
-            function setZoom(zoom) {
-                map.setZoom(zoom)
+
+            function setBounds(north, south, east, west) {
+                map.fitBounds(toBounds(north, south, east, west), 0);
             }
             
             function changeStyle(styleURL) {
@@ -43,13 +52,8 @@
             }
             
             function addMarker(lat, lon) {
-                const newLoc = { lat: lat, lng: lon };
-                
-                marker.setPosition(newLoc)
+                marker.setPosition({ lat: lat, lng: lon })
                 marker.setVisible(true)
-                
-                map.setCenter(newLoc)
-                map.setZoom(12)
             }
             
             function clearMarker() {
@@ -57,7 +61,7 @@
             }
 
             function showUserLocation(lat, lon) {
-                const newLoc = { lat: lat, lng: lon };
+                hideUserLocation(); // replace, don't stack, circles
 
                 locationMarker = new google.maps.Circle({
                     strokeColor: "#29b6f6",
@@ -66,16 +70,14 @@
                     fillColor: "#0277bd",
                     fillOpacity: 0.9,
                     map,
-                    center: newLoc,
+                    center: { lat: lat, lng: lon },
                     radius: 25,
                   });
-                
-                map.setCenter(newLoc)
-                map.setZoom(16)
             }
             
             function hideUserLocation() {
-                locationMarker.setMap(null)
+                if (locationMarker) locationMarker.setMap(null)
+                locationMarker = null
             }
 
         </script>

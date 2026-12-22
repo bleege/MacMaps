@@ -115,6 +115,7 @@ class MapContentViewModel {
     
     var mapVendor: MapVendor = .mapbox
 
+    /// The camera, shared by every vendor's map so switching vendors only changes the base map.
     var mapRegion = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 43.07472, longitude: -89.38421),
                                        span: MKCoordinateSpan(latitudeDelta: 0.5, longitudeDelta: 0.5))
 
@@ -128,17 +129,16 @@ class MapContentViewModel {
 
     var showUserLocation = true
 
+    /// Last known user location; kept apart from mapRegion, which is the camera shared by all vendors.
+    var userLocation = CLLocationCoordinate2D(latitude: 43.07472, longitude: -89.38421)
+
     var searchQuery = ""
 
     var searchSuggestions = [CLPlacemark]()
 
     var searchResultPlacemark: CLPlacemark?
-        
-    let searchCancelledPublisher = PassthroughSubject<Bool, Never>()
-        
+
     private var cancellables = Set<AnyCancellable>()
-    
-    private let geocoder = CLGeocoder()
     
     private let googleMapsKey: String
     private let mapboxAccessToken: String
@@ -147,22 +147,32 @@ class MapContentViewModel {
         googleMapsKey = Bundle.main.object(forInfoDictionaryKey: "GOOGLE_MAPS_KEY") as? String ?? ""
         mapboxAccessToken = Bundle.main.object(forInfoDictionaryKey: "MAPBOX_ACCESS_TOKEN") as? String ?? ""
 
-        Task { @MainActor [weak self] in
+        Task { [weak self] in
             self?.observeLocationState()
         }
     }
 
-    @MainActor
     private func observeLocationState() {
-        withObservationTracking {
-            mapRegion.center = LocationManager.shared.currentCoordinate
-            let isMonitoring = LocationManager.shared.isMonitoringLocation
-            locationButtonImageName = isMonitoring ? "location.fill" : "location.slash.fill"
-            showUserLocation = isMonitoring
+        // Only read inside the tracking closure: touching mapRegion there would make every pan re-run this and snap back.
+        let (coordinate, isMonitoring) = withObservationTracking {
+            (LocationManager.shared.currentCoordinate, LocationManager.shared.isMonitoringLocation)
         } onChange: { [weak self] in
             Task { @MainActor [weak self] in
                 self?.observeLocationState()
             }
+        }
+        if coordinate != userLocation {
+            userLocation = coordinate
+            mapRegion.center = coordinate
+        }
+        locationButtonImageName = isMonitoring ? "location.fill" : "location.slash.fill"
+        showUserLocation = isMonitoring
+    }
+
+    private func showSearchResult(_ placemark: CLPlacemark) {
+        searchResultPlacemark = placemark
+        if let coordinate = placemark.location?.coordinate {
+            mapRegion = MKCoordinateRegion(center: coordinate, latitudinalMeters: 100000, longitudinalMeters: 100000)
         }
     }
     
@@ -182,25 +192,33 @@ class MapContentViewModel {
         
         if mapVendor == .appleMaps {
 
-            geocoder.geocodeAddressString(searchQuery) { [weak self] placemarks, error in
-                if let error = error {
-                    print("Error geocoding: \(error)")
+            let request = MKLocalSearch.Request()
+            request.naturalLanguageQuery = searchQuery
+
+            Task { @MainActor [weak self] in
+                let mapItems: [MKMapItem]
+                do {
+                    mapItems = try await MKLocalSearch(request: request).start().mapItems
+                } catch {
+                    print("Error searching: \(error)")
                     return
                 }
-                
-                print("placemark(s) found = \(String(describing: placemarks))")
-                if let placemarks = placemarks, placemarks.count > 1 {
-                    self?.searchSuggestions.removeAll()
+
+                // The rest of the view model works with CLPlacemark, so convert the map items' name and location.
+                let placemarks = mapItems.map {
+                    CLPlacemark(location: $0.location, name: $0.name, postalAddress: nil)
+                }
+
+                print("placemark(s) found = \(placemarks)")
+                self?.searchSuggestions.removeAll()
+                if placemarks.count > 1 {
                     self?.searchSuggestions.append(contentsOf: placemarks)
                     return
-                } else {
-                    self?.searchSuggestions.removeAll()
                 }
-                
-                if let placemark = placemarks?[0] {
-                    self?.searchResultPlacemark = placemark
+
+                if let placemark = placemarks.first {
+                    self?.showSearchResult(placemark)
                 }
-                
             }
         } else if mapVendor == .mapbox {
                         
@@ -230,7 +248,7 @@ class MapContentViewModel {
                             let placemark = CLPlacemark(location: location,
                                                         name: nil,
                                                         postalAddress: nil)
-                            self?.searchResultPlacemark = placemark
+                            self?.showSearchResult(placemark)
                         default:
                             return
                         }
@@ -261,7 +279,7 @@ class MapContentViewModel {
                     let placemark = CLPlacemark(location: location,
                                                 name: nil,
                                                 postalAddress: nil)
-                    self?.searchResultPlacemark = placemark
+                    self?.showSearchResult(placemark)
                 })
                 .store(in: &cancellables)
         }
