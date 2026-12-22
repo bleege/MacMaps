@@ -147,12 +147,11 @@ class MapContentViewModel {
         googleMapsKey = Bundle.main.object(forInfoDictionaryKey: "GOOGLE_MAPS_KEY") as? String ?? ""
         mapboxAccessToken = Bundle.main.object(forInfoDictionaryKey: "MAPBOX_ACCESS_TOKEN") as? String ?? ""
 
-        Task { @MainActor [weak self] in
+        Task { [weak self] in
             self?.observeLocationState()
         }
     }
 
-    @MainActor
     private func observeLocationState() {
         // Only read inside the tracking closure: touching mapRegion there would make every pan re-run this and snap back.
         let (coordinate, isMonitoring) = withObservationTracking {

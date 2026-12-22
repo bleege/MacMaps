@@ -8,7 +8,6 @@
 import CoreLocation
 import Observation
 
-@MainActor
 @Observable
 class LocationManager {
 
