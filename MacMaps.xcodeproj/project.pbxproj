@@ -111,6 +111,16 @@
 			path = MapVendors;
 			sourceTree = "<group>";
 		};
+		A241441330DA354F00C1BB3B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A2E610D92757304B0061FB22 /* ContentView.swift */,
+				A207B4DE275DD0C600BE3E58 /* MapContentView.swift */,
+				A207B4E0275DD0F800BE3E58 /* MapContentViewModel.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		A246384230D8B92000BE1017 /* AppFiles */ = {
 			isa = PBXGroup;
 			children = (
@@ -157,11 +167,9 @@
 				A246384230D8B92000BE1017 /* AppFiles */,
 				A2A965B927646C9C00EF20E8 /* Extensions */,
 				A2380F93279916A200ED2282 /* MapVendors */,
+				A241441330DA354F00C1BB3B /* Views */,
 				A2F957472772036E005FD53B /* LocationManager.swift */,
 				A2E610D72757304B0061FB22 /* MacMapsApp.swift */,
-				A2E610D92757304B0061FB22 /* ContentView.swift */,
-				A207B4DE275DD0C600BE3E58 /* MapContentView.swift */,
-				A207B4E0275DD0F800BE3E58 /* MapContentViewModel.swift */,
 				A2E610DD2757304D0061FB22 /* Preview Content */,
 			);
 			path = MacMaps;
