@@ -140,8 +140,6 @@ class MapContentViewModel {
 
     private var cancellables = Set<AnyCancellable>()
     
-    private let geocoder = CLGeocoder()
-    
     private let googleMapsKey: String
     private let mapboxAccessToken: String
     
@@ -195,25 +193,33 @@ class MapContentViewModel {
         
         if mapVendor == .appleMaps {
 
-            geocoder.geocodeAddressString(searchQuery) { [weak self] placemarks, error in
-                if let error = error {
-                    print("Error geocoding: \(error)")
+            let request = MKLocalSearch.Request()
+            request.naturalLanguageQuery = searchQuery
+
+            Task { @MainActor [weak self] in
+                let mapItems: [MKMapItem]
+                do {
+                    mapItems = try await MKLocalSearch(request: request).start().mapItems
+                } catch {
+                    print("Error searching: \(error)")
                     return
                 }
-                
-                print("placemark(s) found = \(String(describing: placemarks))")
-                if let placemarks = placemarks, placemarks.count > 1 {
-                    self?.searchSuggestions.removeAll()
+
+                // The rest of the view model works with CLPlacemark, so convert the map items' name and location.
+                let placemarks = mapItems.map {
+                    CLPlacemark(location: $0.location, name: $0.name, postalAddress: nil)
+                }
+
+                print("placemark(s) found = \(placemarks)")
+                self?.searchSuggestions.removeAll()
+                if placemarks.count > 1 {
                     self?.searchSuggestions.append(contentsOf: placemarks)
                     return
-                } else {
-                    self?.searchSuggestions.removeAll()
                 }
-                
-                if let placemark = placemarks?[0] {
+
+                if let placemark = placemarks.first {
                     self?.showSearchResult(placemark)
                 }
-                
             }
         } else if mapVendor == .mapbox {
                         
