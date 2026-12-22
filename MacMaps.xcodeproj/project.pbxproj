@@ -28,7 +28,6 @@
 		A2E610D82757304B0061FB22 /* MacMapsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E610D72757304B0061FB22 /* MacMapsApp.swift */; };
 		A2E610DA2757304B0061FB22 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E610D92757304B0061FB22 /* RootView.swift */; };
 		A2E610DC2757304D0061FB22 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2E610DB2757304D0061FB22 /* Assets.xcassets */; };
-		A2E610DF2757304D0061FB22 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2E610DE2757304D0061FB22 /* Preview Assets.xcassets */; };
 		A2F957482772036E005FD53B /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F957472772036E005FD53B /* LocationManager.swift */; };
 		A2F9574A2772038C005FD53B /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2F957492772038C005FD53B /* CoreLocation.framework */; platformFilter = maccatalyst; };
 /* End PBXBuildFile section */
@@ -58,7 +57,6 @@
 		A2E610D72757304B0061FB22 /* MacMapsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMapsApp.swift; sourceTree = "<group>"; };
 		A2E610D92757304B0061FB22 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		A2E610DB2757304D0061FB22 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A2E610DE2757304D0061FB22 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		A2E610E02757304D0061FB22 /* MacMaps.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacMaps.entitlements; sourceTree = "<group>"; };
 		A2F957472772036E005FD53B /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		A2F957492772038C005FD53B /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
@@ -167,17 +165,8 @@
 				A241441330DA354F00C1BB3B /* Views */,
 				A2F957472772036E005FD53B /* LocationManager.swift */,
 				A2E610D72757304B0061FB22 /* MacMapsApp.swift */,
-				A2E610DD2757304D0061FB22 /* Preview Content */,
 			);
 			path = MacMaps;
-			sourceTree = "<group>";
-		};
-		A2E610DD2757304D0061FB22 /* Preview Content */ = {
-			isa = PBXGroup;
-			children = (
-				A2E610DE2757304D0061FB22 /* Preview Assets.xcassets */,
-			);
-			path = "Preview Content";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -246,7 +235,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				A2808E4F2957875100605B2E /* .swiftlint.yml in Resources */,
-				A2E610DF2757304D0061FB22 /* Preview Assets.xcassets in Resources */,
 				A2E610DC2757304D0061FB22 /* Assets.xcassets in Resources */,
 				A2AC989027AA4D88007FA38E /* google-maps.html in Resources */,
 				A2380F9927991A9D00ED2282 /* mapbox.html in Resources */,
@@ -441,7 +429,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_ASSET_PATHS = "\"MacMaps/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -475,7 +463,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_ASSET_PATHS = "\"MacMaps/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
