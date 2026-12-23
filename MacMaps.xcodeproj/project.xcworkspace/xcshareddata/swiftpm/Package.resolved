@@ -1,25 +1,33 @@
 {
-  "object": {
-    "pins": [
-      {
-        "package": "AnyCodable",
-        "repositoryURL": "https://github.com/flight-school/AnyCodable.git",
-        "state": {
-          "branch": null,
-          "revision": "b1a7a8a6186f2fcb28f7bda67cfc545de48b3c80",
-          "version": "0.6.2"
-        }
-      },
-      {
-        "package": "GeoJSON",
-        "repositoryURL": "https://github.com/kiliankoe/GeoJSON.git",
-        "state": {
-          "branch": null,
-          "revision": "c984459c86b8f5ce583da65278ae901f250804f6",
-          "version": "0.6.1"
-        }
+  "originHash" : "015eaf2843d072775ff050bf2afa850b591b6ef3ec750734abea91e2cb47c3d1",
+  "pins" : [
+    {
+      "identity" : "anycodable",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/flight-school/AnyCodable.git",
+      "state" : {
+        "revision" : "b1a7a8a6186f2fcb28f7bda67cfc545de48b3c80",
+        "version" : "0.6.2"
       }
-    ]
-  },
-  "version": 1
+    },
+    {
+      "identity" : "geojson",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kiliankoe/GeoJSON.git",
+      "state" : {
+        "revision" : "c984459c86b8f5ce583da65278ae901f250804f6",
+        "version" : "0.6.1"
+      }
+    },
+    {
+      "identity" : "swift-log",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-log.git",
+      "state" : {
+        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
+        "version" : "1.18.0"
+      }
+    }
+  ],
+  "version" : 3
 }

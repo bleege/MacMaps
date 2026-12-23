@@ -7,6 +7,9 @@
 
 import CoreLocation
 import Observation
+import Logging
+
+private let logger = Logger(label: "LocationManager")
 
 @Observable
 class LocationManager {
@@ -21,7 +24,7 @@ class LocationManager {
     private init() {}
 
     func startLocationMonitoring() {
-        print("startLocationMonitoring")
+        logger.debug("startLocationMonitoring")
         guard monitoringTask == nil else { return }
         isMonitoringLocation = true
         monitoringTask = Task {
@@ -35,7 +38,7 @@ class LocationManager {
                     }
                 }
             } catch {
-                print("Location error: \(error)")
+                logger.error("Location error: \(error)")
             }
             guard !Task.isCancelled else { return } // stop() already reset state
             monitoringTask = nil
@@ -44,7 +47,7 @@ class LocationManager {
     }
 
     func stopLocationMonitoring() {
-        print("stopLocationMonitoring")
+        logger.debug("stopLocationMonitoring")
         monitoringTask?.cancel()
         monitoringTask = nil
         isMonitoringLocation = false

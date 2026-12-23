@@ -10,6 +10,9 @@ import SwiftUI
 import WebKit
 import CoreLocation
 import MapKit
+import Logging
+
+private let logger = Logger(label: "GoogleMapsView")
 
 struct GoogleMapsView: NSViewRepresentable {
 
@@ -35,7 +38,7 @@ struct GoogleMapsView: NSViewRepresentable {
                     .replacingOccurrences(of: "INITIAL_BOUNDS", with: region.jsBounds)
                 webView.loadHTMLString(contentToLoad, baseURL: nil)
             } catch {
-                print("Error loading Google Maps HTML: \(error)")
+                logger.error("Error loading Google Maps HTML: \(error)")
             }
         }
 

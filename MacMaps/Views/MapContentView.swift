@@ -7,6 +7,9 @@
 
 import MapKit
 import SwiftUI
+import Logging
+
+private let logger = Logger(label: "MapContentView")
 
 struct MapContentView: View {
 
@@ -33,7 +36,7 @@ struct MapContentView: View {
             }
             .onChange(of: viewModel.searchQuery) { _, newValue in
                 if newValue.isEmpty && !isSearching {
-                    print("Search is cancelled")
+                    logger.debug("Search is cancelled")
                     viewModel.searchResultPlacemark = nil
                 }
             }

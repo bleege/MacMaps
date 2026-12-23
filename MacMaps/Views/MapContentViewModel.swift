@@ -12,6 +12,9 @@ import GeoJSON
 import Intents
 import Contacts
 import SwiftUI
+import Logging
+
+private let logger = Logger(label: "MapContentViewModel")
 
 @Observable
 class MapContentViewModel {
@@ -188,7 +191,7 @@ class MapContentViewModel {
         
         if searchQuery.isEmpty { return }
         
-        print("searchQuery = \(searchQuery)")
+        logger.debug("searchQuery = \(searchQuery)")
         
         if mapVendor == .appleMaps {
 
@@ -200,7 +203,7 @@ class MapContentViewModel {
                 do {
                     mapItems = try await MKLocalSearch(request: request).start().mapItems
                 } catch {
-                    print("Error searching: \(error)")
+                    logger.error("Error searching: \(error)")
                     return
                 }
 
@@ -209,7 +212,7 @@ class MapContentViewModel {
                     CLPlacemark(location: $0.location, name: $0.name, postalAddress: nil)
                 }
 
-                print("placemark(s) found = \(placemarks)")
+                logger.debug("placemark(s) found = \(placemarks)")
                 self?.searchSuggestions.removeAll()
                 if placemarks.count > 1 {
                     self?.searchSuggestions.append(contentsOf: placemarks)
@@ -236,9 +239,9 @@ class MapContentViewModel {
                 .decode(type: FeatureCollection.self, decoder: JSONDecoder())
                 .receive(on: DispatchQueue.main)
                 .sink(receiveCompletion: { _ in
-                    print("Received completion for Mapbox Geocode Request")
+                    logger.debug("Received completion for Mapbox Geocode Request")
                 }, receiveValue: { [weak self] featureCollection in
-                    print("Received featureCollection from Geocode Search")
+                    logger.debug("Received featureCollection from Geocode Search")
                     
                     if let feature = featureCollection.features.first, let geometry = feature.geometry {
                         switch geometry {
@@ -272,7 +275,7 @@ class MapContentViewModel {
                 .decode(type: GoogleMapsGeocodingResponse.self, decoder: JSONDecoder())
                 .receive(on: DispatchQueue.main)
                 .sink(receiveCompletion: { complete in
-                    print("Received completion for Google Geocode Request: \(complete)")
+                    logger.debug("Received completion for Google Geocode Request: \(complete)")
                 }, receiveValue: { [weak self] json in
                     let feature = json.results[0].geometry
                     let location = CLLocation(latitude: feature.location.lat, longitude: feature.location.lng)
