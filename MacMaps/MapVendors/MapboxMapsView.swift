@@ -10,6 +10,9 @@ import SwiftUI
 import WebKit
 import CoreLocation
 import MapKit
+import Logging
+
+private let logger = Logger(label: "MapboxMapsView")
 
 struct MapboxMapsView: NSViewRepresentable {
 
@@ -35,7 +38,7 @@ struct MapboxMapsView: NSViewRepresentable {
                     .replacingOccurrences(of: "INITIAL_BOUNDS", with: region.jsBounds)
                 webView.loadHTMLString(contentToLoad, baseURL: nil)
             } catch {
-                print("Error loading Mapbox HTML: \(error)")
+                logger.error("Error loading Mapbox HTML: \(error)")
             }
         }
 
