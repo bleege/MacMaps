@@ -69,7 +69,7 @@ struct MapContentView: View {
     private func toolbarContent(_ bindable: Bindable<MapContentViewModel>) -> some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             Picker("Map Vendor", selection: bindable.mapVendor) {
-                ForEach(MapContentViewModel.MapVendor.allCases, id: \.rawValue) { vendor in
+                ForEach(MapVendor.allCases, id: \.rawValue) { vendor in
                     Text(vendor.rawValue).tag(vendor)
                 }
             }

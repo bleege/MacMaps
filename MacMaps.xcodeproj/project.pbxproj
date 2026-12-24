@@ -25,11 +25,16 @@
 		A2AC988E27AA4BF6007FA38E /* GoogleMapsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2AC988D27AA4BF6007FA38E /* GoogleMapsView.swift */; };
 		A2AC989027AA4D88007FA38E /* google-maps.html in Resources */ = {isa = PBXBuildFile; fileRef = A2AC988F27AA4D88007FA38E /* google-maps.html */; };
 		A2B48D9527B235C0002EA5B0 /* GoogleMapsGeocodingResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2B48D9427B235C0002EA5B0 /* GoogleMapsGeocodingResponse.swift */; };
+		65B6D37D6FAB4FFCBD2FC30A /* MapboxClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C931304B928D4ECD9B9FE541 /* MapboxClient.swift */; };
+		7E9DB1B6320849CC8EC350C8 /* GoogleMapsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 469FEC7B4A2B41208ACF80E1 /* GoogleMapsClient.swift */; };
+		4F34C188EA434B20BE772CA4 /* AppleMapsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA156CD2C6A4A42A2CD96C3 /* AppleMapsClient.swift */; };
+		4AE662BEC5C740CC952E1049 /* MapVendor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0119329A4DF6474891E3B1F4 /* MapVendor.swift */; };
 		A2C81E522765C1C9005EBB73 /* AppleMapsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C81E512765C1C9005EBB73 /* AppleMapsView.swift */; };
 		A2E610D82757304B0061FB22 /* MacMapsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E610D72757304B0061FB22 /* MacMapsApp.swift */; };
 		A2E610DA2757304B0061FB22 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E610D92757304B0061FB22 /* RootView.swift */; };
 		A2E610DC2757304D0061FB22 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2E610DB2757304D0061FB22 /* Assets.xcassets */; };
 		A2F957482772036E005FD53B /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F957472772036E005FD53B /* LocationManager.swift */; };
+		9E58648D60874927A95C2AFA /* MapsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E60F638052A546B4B5E56574 /* MapsService.swift */; };
 		A2F9574A2772038C005FD53B /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2F957492772038C005FD53B /* CoreLocation.framework */; platformFilter = maccatalyst; };
 /* End PBXBuildFile section */
 
@@ -53,6 +58,10 @@
 		A2AC988D27AA4BF6007FA38E /* GoogleMapsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleMapsView.swift; sourceTree = "<group>"; };
 		A2AC988F27AA4D88007FA38E /* google-maps.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "google-maps.html"; sourceTree = "<group>"; };
 		A2B48D9427B235C0002EA5B0 /* GoogleMapsGeocodingResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleMapsGeocodingResponse.swift; sourceTree = "<group>"; };
+		C931304B928D4ECD9B9FE541 /* MapboxClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapboxClient.swift; sourceTree = "<group>"; };
+		469FEC7B4A2B41208ACF80E1 /* GoogleMapsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleMapsClient.swift; sourceTree = "<group>"; };
+		CAA156CD2C6A4A42A2CD96C3 /* AppleMapsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleMapsClient.swift; sourceTree = "<group>"; };
+		0119329A4DF6474891E3B1F4 /* MapVendor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapVendor.swift; sourceTree = "<group>"; };
 		A2C81E512765C1C9005EBB73 /* AppleMapsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleMapsView.swift; sourceTree = "<group>"; };
 		A2E610D42757304B0061FB22 /* MacMaps.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacMaps.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2E610D72757304B0061FB22 /* MacMapsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMapsApp.swift; sourceTree = "<group>"; };
@@ -60,6 +69,7 @@
 		A2E610DB2757304D0061FB22 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A2E610E02757304D0061FB22 /* MacMaps.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacMaps.entitlements; sourceTree = "<group>"; };
 		A2F957472772036E005FD53B /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		E60F638052A546B4B5E56574 /* MapsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapsService.swift; sourceTree = "<group>"; };
 		A2F957492772038C005FD53B /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -104,6 +114,10 @@
 				A2AC988D27AA4BF6007FA38E /* GoogleMapsView.swift */,
 				A2AC988F27AA4D88007FA38E /* google-maps.html */,
 				A2B48D9427B235C0002EA5B0 /* GoogleMapsGeocodingResponse.swift */,
+				C931304B928D4ECD9B9FE541 /* MapboxClient.swift */,
+				469FEC7B4A2B41208ACF80E1 /* GoogleMapsClient.swift */,
+				CAA156CD2C6A4A42A2CD96C3 /* AppleMapsClient.swift */,
+				0119329A4DF6474891E3B1F4 /* MapVendor.swift */,
 			);
 			path = MapVendors;
 			sourceTree = "<group>";
@@ -166,6 +180,7 @@
 				A2380F93279916A200ED2282 /* MapVendors */,
 				A241441330DA354F00C1BB3B /* Views */,
 				A2F957472772036E005FD53B /* LocationManager.swift */,
+				E60F638052A546B4B5E56574 /* MapsService.swift */,
 				A2E610D72757304B0061FB22 /* MacMapsApp.swift */,
 			);
 			path = MacMaps;
@@ -273,12 +288,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				A2B48D9527B235C0002EA5B0 /* GoogleMapsGeocodingResponse.swift in Sources */,
+				65B6D37D6FAB4FFCBD2FC30A /* MapboxClient.swift in Sources */,
+				7E9DB1B6320849CC8EC350C8 /* GoogleMapsClient.swift in Sources */,
+				4F34C188EA434B20BE772CA4 /* AppleMapsClient.swift in Sources */,
+				4AE662BEC5C740CC952E1049 /* MapVendor.swift in Sources */,
 				A2AC988E27AA4BF6007FA38E /* GoogleMapsView.swift in Sources */,
 				A2A965BB27646CBB00EF20E8 /* MKMapType+Extensions.swift in Sources */,
 				A246384130D8B80000BE1017 /* MKCoordinateRegion+Extensions.swift in Sources */,
 				A2E610DA2757304B0061FB22 /* RootView.swift in Sources */,
 				A207B4DF275DD0C600BE3E58 /* MapContentView.swift in Sources */,
 				A2F957482772036E005FD53B /* LocationManager.swift in Sources */,
+				9E58648D60874927A95C2AFA /* MapsService.swift in Sources */,
 				A246383F30D8B7DE00BE1017 /* CLLocationCoordinate2D+Extensions.swift in Sources */,
 				A207B4E1275DD0F800BE3E58 /* MapContentViewModel.swift in Sources */,
 				A2C81E522765C1C9005EBB73 /* AppleMapsView.swift in Sources */,
