@@ -13,15 +13,11 @@ import Testing
 struct GoogleMapsClientTests {
 
     @Test func escapesReservedCharactersInTheQuery() async throws {
-        var requestedURL: URL?
-        let client = DefaultGoogleMapsClient { url in
-            requestedURL = url
-            return (Data(#"{"results": [], "status": "ZERO_RESULTS"}"#.utf8), URLResponse())
-        }
+        let httpClient = StubHTTPClient(returning: #"{"results": [], "status": "ZERO_RESULTS"}"#)
 
-        _ = try await client.geocode("A&B/C? D")
+        _ = try await DefaultGoogleMapsClient(httpClient: httpClient).geocode("A&B/C? D")
 
-        let url = try #require(requestedURL).absoluteString
+        let url = try #require(httpClient.requestedURLs.first).absoluteString
         #expect(url.hasPrefix("https://maps.googleapis.com/maps/api/geocode/json?address=A%26B%2FC%3F%20D&key="))
     }
 
@@ -56,12 +52,13 @@ struct GoogleMapsClientTests {
     }
 
     @Test func passesNetworkErrorsThrough() async {
-        let client = DefaultGoogleMapsClient { _ in throw URLError(.notConnectedToInternet) }
+        let httpClient = StubHTTPClient(result: .failure(URLError(.notConnectedToInternet)))
+        let client = DefaultGoogleMapsClient(httpClient: httpClient)
 
         await #expect(throws: URLError(.notConnectedToInternet)) { try await client.geocode("Madison") }
     }
 
     private func makeClient(returning json: String) -> DefaultGoogleMapsClient {
-        DefaultGoogleMapsClient { _ in (Data(json.utf8), URLResponse()) }
+        DefaultGoogleMapsClient(httpClient: StubHTTPClient(returning: json))
     }
 }

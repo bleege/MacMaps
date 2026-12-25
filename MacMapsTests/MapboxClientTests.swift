@@ -13,15 +13,11 @@ import Testing
 struct MapboxClientTests {
 
     @Test func escapesReservedCharactersInTheQuery() async throws {
-        var requestedURL: URL?
-        let client = DefaultMapboxClient { url in
-            requestedURL = url
-            return (Data(#"{"type": "FeatureCollection", "features": []}"#.utf8), URLResponse())
-        }
+        let httpClient = StubHTTPClient(returning: #"{"type": "FeatureCollection", "features": []}"#)
 
-        _ = try await client.geocode("A&B/C? D")
+        _ = try await DefaultMapboxClient(httpClient: httpClient).geocode("A&B/C? D")
 
-        let url = try #require(requestedURL).absoluteString
+        let url = try #require(httpClient.requestedURLs.first).absoluteString
         #expect(url.hasPrefix("https://api.mapbox.com/geocoding/v5/mapbox.places/A%26B%2FC%3F%20D.json?access_token="))
     }
 
@@ -64,12 +60,13 @@ struct MapboxClientTests {
     }
 
     @Test func passesNetworkErrorsThrough() async {
-        let client = DefaultMapboxClient { _ in throw URLError(.notConnectedToInternet) }
+        let httpClient = StubHTTPClient(result: .failure(URLError(.notConnectedToInternet)))
+        let client = DefaultMapboxClient(httpClient: httpClient)
 
         await #expect(throws: URLError(.notConnectedToInternet)) { try await client.geocode("Madison") }
     }
 
     private func makeClient(returning json: String) -> DefaultMapboxClient {
-        DefaultMapboxClient { _ in (Data(json.utf8), URLResponse()) }
+        DefaultMapboxClient(httpClient: StubHTTPClient(returning: json))
     }
 }

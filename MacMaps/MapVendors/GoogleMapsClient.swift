@@ -17,10 +17,10 @@ struct DefaultGoogleMapsClient: GoogleMapsClient {
 
     private let apiKey = Bundle.main.object(forInfoDictionaryKey: "GOOGLE_MAPS_KEY") as? String ?? ""
 
-    private let fetch: (URL) async throws -> (Data, URLResponse)
+    private let httpClient: HTTPClient
 
-    init(fetch: @escaping (URL) async throws -> (Data, URLResponse) = { try await URLSession.shared.data(from: $0) }) {
-        self.fetch = fetch
+    init(httpClient: HTTPClient = DefaultHTTPClient()) {
+        self.httpClient = httpClient
     }
 
     func geocode(_ query: String) async throws -> [CLPlacemark] {
@@ -29,7 +29,7 @@ struct DefaultGoogleMapsClient: GoogleMapsClient {
               let url = URL(string: "https://maps.googleapis.com/maps/api/geocode/json?address=\(address)&key=\(apiKey)")
         else { return [] }
 
-        let (data, _) = try await fetch(url)
+        let data = try await httpClient.data(from: url)
         let response = try JSONDecoder().decode(GoogleMapsGeocodingResponse.self, from: data)
         guard let coordinate = response.results.first?.geometry.location else { return [] }
 

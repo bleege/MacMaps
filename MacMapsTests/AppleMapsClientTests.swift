@@ -6,37 +6,45 @@
 //
 
 import CoreLocation
-import MapKit
+import Foundation
 import Testing
 @testable import MacMaps
 
 struct AppleMapsClientTests {
 
-    @Test func sendsTheQueryAndConvertsEveryMapItem() async throws {
-        var sentQuery: String?
-        let client = DefaultAppleMapsClient { request in
-            sentQuery = request.naturalLanguageQuery
-            return [makeMapItem(name: "Capitol", latitude: 43.0747, longitude: -89.3842),
-                    makeMapItem(name: "Airport", latitude: 43.1399, longitude: -89.3375)]
-        }
+    @Test func sendsTheQueryAndConvertsEveryResult() async throws {
+        let search = StubAppleMapsSearch(result: .success([
+            AppleMapsSearchResult(name: "Capitol", latitude: 43.0747, longitude: -89.3842),
+            AppleMapsSearchResult(name: "Airport", latitude: 43.1399, longitude: -89.3375)
+        ]))
 
-        let placemarks = try await client.geocode("Madison")
+        let placemarks = try await DefaultAppleMapsClient(search: search).geocode("Madison")
 
-        #expect(sentQuery == "Madison")
+        #expect(search.queries == ["Madison"])
         #expect(placemarks.map(\.name) == ["Capitol", "Airport"])
         #expect(placemarks.map { $0.location?.coordinate.latitude } == [43.0747, 43.1399])
         #expect(placemarks.map { $0.location?.coordinate.longitude } == [-89.3842, -89.3375])
     }
 
     @Test func passesSearchErrorsThrough() async {
-        let client = DefaultAppleMapsClient { _ in throw MKError(.placemarkNotFound) }
+        let search = StubAppleMapsSearch(result: .failure(URLError(.notConnectedToInternet)))
 
-        await #expect(throws: MKError.self) { try await client.geocode("Nowhere") }
+        await #expect(throws: URLError(.notConnectedToInternet)) {
+            try await DefaultAppleMapsClient(search: search).geocode("Nowhere")
+        }
+    }
+}
+
+private final class StubAppleMapsSearch: AppleMapsSearch {
+    private(set) var queries = [String]()
+    private let result: Result<[AppleMapsSearchResult], Error>
+
+    init(result: Result<[AppleMapsSearchResult], Error>) {
+        self.result = result
     }
 
-    private func makeMapItem(name: String, latitude: Double, longitude: Double) -> MKMapItem {
-        let item = MKMapItem(location: CLLocation(latitude: latitude, longitude: longitude), address: nil)
-        item.name = name
-        return item
+    func results(for query: String) async throws -> [AppleMapsSearchResult] {
+        queries.append(query)
+        return try result.get()
     }
 }

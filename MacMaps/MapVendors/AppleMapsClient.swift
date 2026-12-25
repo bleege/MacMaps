@@ -8,7 +8,6 @@
 import Contacts
 import CoreLocation
 import Intents
-import MapKit
 
 protocol AppleMapsClient {
     func geocode(_ query: String) async throws -> [CLPlacemark]
@@ -16,21 +15,17 @@ protocol AppleMapsClient {
 
 struct DefaultAppleMapsClient: AppleMapsClient {
 
-    private let search: (MKLocalSearch.Request) async throws -> [MKMapItem]
+    private let search: AppleMapsSearch
 
-    init(search: @escaping (MKLocalSearch.Request) async throws -> [MKMapItem] = {
-        try await MKLocalSearch(request: $0).start().mapItems
-    }) {
+    init(search: AppleMapsSearch = DefaultAppleMapsSearch()) {
         self.search = search
     }
 
     func geocode(_ query: String) async throws -> [CLPlacemark] {
-        let request = MKLocalSearch.Request()
-        request.naturalLanguageQuery = query
-
-        // The rest of the app works with CLPlacemark, so convert the map items' name and location.
-        return try await search(request).map {
-            CLPlacemark(location: $0.location, name: $0.name, postalAddress: nil)
+        try await search.results(for: query).map {
+            CLPlacemark(location: CLLocation(latitude: $0.latitude, longitude: $0.longitude),
+                        name: $0.name,
+                        postalAddress: nil)
         }
     }
 }

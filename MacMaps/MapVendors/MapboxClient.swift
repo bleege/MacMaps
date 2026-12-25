@@ -18,10 +18,10 @@ struct DefaultMapboxClient: MapboxClient {
 
     private let accessToken = Bundle.main.object(forInfoDictionaryKey: "MAPBOX_ACCESS_TOKEN") as? String ?? ""
 
-    private let fetch: (URL) async throws -> (Data, URLResponse)
+    private let httpClient: HTTPClient
 
-    init(fetch: @escaping (URL) async throws -> (Data, URLResponse) = { try await URLSession.shared.data(from: $0) }) {
-        self.fetch = fetch
+    init(httpClient: HTTPClient = DefaultHTTPClient()) {
+        self.httpClient = httpClient
     }
 
     func geocode(_ query: String) async throws -> [CLPlacemark] {
@@ -30,7 +30,7 @@ struct DefaultMapboxClient: MapboxClient {
               let url = URL(string: "https://api.mapbox.com/geocoding/v5/mapbox.places/\(search).json?access_token=\(accessToken)")
         else { return [] }
 
-        let (data, _) = try await fetch(url)
+        let data = try await httpClient.data(from: url)
         let response = try JSONDecoder().decode(FeatureCollection.self, from: data)
         guard case .point(let point)? = response.features.first?.geometry else { return [] }
 
