@@ -36,7 +36,21 @@
 		A2F957482772036E005FD53B /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F957472772036E005FD53B /* LocationManager.swift */; };
 		9E58648D60874927A95C2AFA /* MapsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E60F638052A546B4B5E56574 /* MapsService.swift */; };
 		A2F9574A2772038C005FD53B /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2F957492772038C005FD53B /* CoreLocation.framework */; platformFilter = maccatalyst; };
+		1FE9A32AB3E54B328E8AAD36 /* MapsServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDC1DDF9BF72473F8FA20F13 /* MapsServiceTests.swift */; };
+		5DCE75B4CF4E4D56A3B0BCF2 /* AppleMapsClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F46DDD0F832497CB3D9695B /* AppleMapsClientTests.swift */; };
+		FDBE9AF850CF430BB79C351B /* GoogleMapsClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDAABC0AD75406EBC9C950E /* GoogleMapsClientTests.swift */; };
+		7C68BD5876CE44E2963F765D /* MapboxClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86CA6CDE0B214F2EBF182650 /* MapboxClientTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5EDED0E38A134812917D69C4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2E610CC2757304B0061FB22 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2E610D32757304B0061FB22;
+			remoteInfo = MacMaps;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A20730D927CDDD9900B26D34 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
@@ -71,6 +85,11 @@
 		A2F957472772036E005FD53B /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		E60F638052A546B4B5E56574 /* MapsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapsService.swift; sourceTree = "<group>"; };
 		A2F957492772038C005FD53B /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		DDC1DDF9BF72473F8FA20F13 /* MapsServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapsServiceTests.swift; sourceTree = "<group>"; };
+		1F46DDD0F832497CB3D9695B /* AppleMapsClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleMapsClientTests.swift; sourceTree = "<group>"; };
+		9FDAABC0AD75406EBC9C950E /* GoogleMapsClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleMapsClientTests.swift; sourceTree = "<group>"; };
+		86CA6CDE0B214F2EBF182650 /* MapboxClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapboxClientTests.swift; sourceTree = "<group>"; };
+		3563DB638F5746DA88F7F599 /* MacMapsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacMapsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +105,13 @@
 				A21EB14927CB532F003E2ED8 /* Contacts.framework in Frameworks */,
 				A2119FBD30DB470400E2A7F7 /* Logging in Frameworks */,
 				A21EB14A27CB5337003E2ED8 /* Intents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFB6CFD084C74FD1B8EA3FF3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -159,6 +185,7 @@
 			children = (
 				A2808E4E2957875100605B2E /* .swiftlint.yml */,
 				A2E610D62757304B0061FB22 /* MacMaps */,
+				0DB123061EA34D2AA53A9C30 /* MacMapsTests */,
 				A2E610D52757304B0061FB22 /* Products */,
 				A20F478C275B466A00ED7D81 /* Frameworks */,
 			);
@@ -168,6 +195,7 @@
 			isa = PBXGroup;
 			children = (
 				A2E610D42757304B0061FB22 /* MacMaps.app */,
+				3563DB638F5746DA88F7F599 /* MacMapsTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -184,6 +212,17 @@
 				A2E610D72757304B0061FB22 /* MacMapsApp.swift */,
 			);
 			path = MacMaps;
+			sourceTree = "<group>";
+		};
+		0DB123061EA34D2AA53A9C30 /* MacMapsTests */ = {
+			isa = PBXGroup;
+			children = (
+				DDC1DDF9BF72473F8FA20F13 /* MapsServiceTests.swift */,
+				1F46DDD0F832497CB3D9695B /* AppleMapsClientTests.swift */,
+				9FDAABC0AD75406EBC9C950E /* GoogleMapsClientTests.swift */,
+				86CA6CDE0B214F2EBF182650 /* MapboxClientTests.swift */,
+			);
+			path = MacMapsTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -211,6 +250,23 @@
 			productReference = A2E610D42757304B0061FB22 /* MacMaps.app */;
 			productType = "com.apple.product-type.application";
 		};
+		9410CE53F90245018CD764BF /* MacMapsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6094FF39F66433E94652EC2 /* Build configuration list for PBXNativeTarget "MacMapsTests" */;
+			buildPhases = (
+				F4347EBB87DD41168E03152C /* Sources */,
+				FFB6CFD084C74FD1B8EA3FF3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9F625D19D89A47608A44CA31 /* PBXTargetDependency */,
+			);
+			name = MacMapsTests;
+			productName = MacMapsTests;
+			productReference = 3563DB638F5746DA88F7F599 /* MacMapsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -223,6 +279,9 @@
 				TargetAttributes = {
 					A2E610D32757304B0061FB22 = {
 						CreatedOnToolsVersion = 13.1;
+					};
+					9410CE53F90245018CD764BF = {
+						TestTargetID = A2E610D32757304B0061FB22;
 					};
 				};
 			};
@@ -244,6 +303,7 @@
 			projectRoot = "";
 			targets = (
 				A2E610D32757304B0061FB22 /* MacMaps */,
+				9410CE53F90245018CD764BF /* MacMapsTests */,
 			);
 		};
 /* End PBXProject section */
@@ -307,7 +367,26 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F4347EBB87DD41168E03152C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FE9A32AB3E54B328E8AAD36 /* MapsServiceTests.swift in Sources */,
+				5DCE75B4CF4E4D56A3B0BCF2 /* AppleMapsClientTests.swift in Sources */,
+				FDBE9AF850CF430BB79C351B /* GoogleMapsClientTests.swift in Sources */,
+				7C68BD5876CE44E2963F765D /* MapboxClientTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9F625D19D89A47608A44CA31 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2E610D32757304B0061FB22 /* MacMaps */;
+			targetProxy = 5EDED0E38A134812917D69C4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A2E610E12757304D0061FB22 /* Debug */ = {
@@ -509,6 +588,34 @@
 			};
 			name = Release;
 		};
+		B3025A8FD9CB4A07AD1DDEDF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.leege.MacMapsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacMaps.app/Contents/MacOS/MacMaps";
+			};
+			name = Debug;
+		};
+		2B7633C59A6148A68B5601C9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.leege.MacMapsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacMaps.app/Contents/MacOS/MacMaps";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -526,6 +633,15 @@
 			buildConfigurations = (
 				A2E610E42757304D0061FB22 /* Debug */,
 				A2E610E52757304D0061FB22 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D6094FF39F66433E94652EC2 /* Build configuration list for PBXNativeTarget "MacMapsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3025A8FD9CB4A07AD1DDEDF /* Debug */,
+				2B7633C59A6148A68B5601C9 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
