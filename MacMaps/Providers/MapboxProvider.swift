@@ -1,5 +1,5 @@
 //
-//  MapboxClient.swift
+//  MapboxProvider.swift
 //  MacMaps
 //
 //  Created by Brad Leege on 12/24/26.
@@ -10,11 +10,11 @@ import CoreLocation
 import GeoJSON
 import Intents
 
-protocol MapboxClient {
+protocol MapboxProvider {
     func geocode(_ query: String) async throws -> [CLPlacemark]
 }
 
-struct DefaultMapboxClient: MapboxClient {
+struct DefaultMapboxProvider: MapboxProvider {
 
     private let accessToken = Bundle.main.object(forInfoDictionaryKey: "MAPBOX_ACCESS_TOKEN") as? String ?? ""
 

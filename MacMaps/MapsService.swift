@@ -14,26 +14,26 @@ protocol MapsService {
 
 struct DefaultMapsService: MapsService {
 
-    private let appleMapsClient: AppleMapsClient
-    private let googleMapsClient: GoogleMapsClient
-    private let mapboxClient: MapboxClient
+    private let appleMapsProvider: AppleMapsProvider
+    private let googleMapsProvider: GoogleMapsProvider
+    private let mapboxProvider: MapboxProvider
 
-    init(appleMapsClient: AppleMapsClient = DefaultAppleMapsClient(),
-         googleMapsClient: GoogleMapsClient = DefaultGoogleMapsClient(),
-         mapboxClient: MapboxClient = DefaultMapboxClient()) {
-        self.appleMapsClient = appleMapsClient
-        self.googleMapsClient = googleMapsClient
-        self.mapboxClient = mapboxClient
+    init(appleMapsProvider: AppleMapsProvider = DefaultAppleMapsProvider(),
+         googleMapsProvider: GoogleMapsProvider = DefaultGoogleMapsProvider(),
+         mapboxProvider: MapboxProvider = DefaultMapboxProvider()) {
+        self.appleMapsProvider = appleMapsProvider
+        self.googleMapsProvider = googleMapsProvider
+        self.mapboxProvider = mapboxProvider
     }
 
     func searchLocations(matching query: String, using vendor: MapVendor) async throws -> [CLPlacemark] {
         switch vendor {
         case .appleMaps:
-            return try await appleMapsClient.geocode(query)
+            return try await appleMapsProvider.geocode(query)
         case .googleMaps:
-            return try await googleMapsClient.geocode(query)
+            return try await googleMapsProvider.geocode(query)
         case .mapbox:
-            return try await mapboxClient.geocode(query)
+            return try await mapboxProvider.geocode(query)
         }
     }
 }

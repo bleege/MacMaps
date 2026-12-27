@@ -1,5 +1,5 @@
 //
-//  GoogleMapsClient.swift
+//  GoogleMapsProvider.swift
 //  MacMaps
 //
 //  Created by Brad Leege on 12/24/26.
@@ -9,11 +9,11 @@ import Contacts
 import CoreLocation
 import Intents
 
-protocol GoogleMapsClient {
+protocol GoogleMapsProvider {
     func geocode(_ query: String) async throws -> [CLPlacemark]
 }
 
-struct DefaultGoogleMapsClient: GoogleMapsClient {
+struct DefaultGoogleMapsProvider: GoogleMapsProvider {
 
     private let apiKey = Bundle.main.object(forInfoDictionaryKey: "GOOGLE_MAPS_KEY") as? String ?? ""
 

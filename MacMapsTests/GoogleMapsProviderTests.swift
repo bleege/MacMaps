@@ -1,5 +1,5 @@
 //
-//  GoogleMapsClientTests.swift
+//  GoogleMapsProviderTests.swift
 //  MacMapsTests
 //
 //  Created by Brad Leege on 12/24/26.
@@ -10,19 +10,19 @@ import Foundation
 import Testing
 @testable import MacMaps
 
-struct GoogleMapsClientTests {
+struct GoogleMapsProviderTests {
 
     @Test func escapesReservedCharactersInTheQuery() async throws {
         let httpClient = StubHTTPClient(returning: #"{"results": [], "status": "ZERO_RESULTS"}"#)
 
-        _ = try await DefaultGoogleMapsClient(httpClient: httpClient).geocode("A&B/C? D")
+        _ = try await DefaultGoogleMapsProvider(httpClient: httpClient).geocode("A&B/C? D")
 
         let url = try #require(httpClient.requestedURLs.first).absoluteString
         #expect(url.hasPrefix("https://maps.googleapis.com/maps/api/geocode/json?address=A%26B%2FC%3F%20D&key="))
     }
 
     @Test func returnsOnlyTheFirstResult() async throws {
-        let placemarks = try await makeClient(returning: """
+        let placemarks = try await makeProvider(returning: """
             {"results": [
               {"formatted_address": "Madison, WI", "place_id": "1",
                "geometry": {"location": {"lat": 43.07, "lng": -89.38}}},
@@ -38,7 +38,7 @@ struct GoogleMapsClientTests {
     }
 
     @Test func returnsNothingWhenThereAreNoResults() async throws {
-        let placemarks = try await makeClient(returning: """
+        let placemarks = try await makeProvider(returning: """
             {"results": [], "status": "ZERO_RESULTS"}
             """).geocode("Nowhere")
 
@@ -47,18 +47,18 @@ struct GoogleMapsClientTests {
 
     @Test func throwsOnAnUnexpectedResponse() async {
         await #expect(throws: DecodingError.self) {
-            try await makeClient(returning: #"{"message": "Not Authorized"}"#).geocode("Madison")
+            try await makeProvider(returning: #"{"message": "Not Authorized"}"#).geocode("Madison")
         }
     }
 
     @Test func passesNetworkErrorsThrough() async {
         let httpClient = StubHTTPClient(result: .failure(URLError(.notConnectedToInternet)))
-        let client = DefaultGoogleMapsClient(httpClient: httpClient)
+        let provider = DefaultGoogleMapsProvider(httpClient: httpClient)
 
-        await #expect(throws: URLError(.notConnectedToInternet)) { try await client.geocode("Madison") }
+        await #expect(throws: URLError(.notConnectedToInternet)) { try await provider.geocode("Madison") }
     }
 
-    private func makeClient(returning json: String) -> DefaultGoogleMapsClient {
-        DefaultGoogleMapsClient(httpClient: StubHTTPClient(returning: json))
+    private func makeProvider(returning json: String) -> DefaultGoogleMapsProvider {
+        DefaultGoogleMapsProvider(httpClient: StubHTTPClient(returning: json))
     }
 }

@@ -7,7 +7,7 @@
 
 import Foundation
 
-/// Fetches data for the web based vendor clients without exposing URLSession.
+/// Fetches data for the web based vendor providers without exposing URLSession.
 protocol HTTPClient {
     func data(from url: URL) async throws -> Data
 }
