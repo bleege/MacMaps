@@ -1,5 +1,5 @@
 //
-//  StubHTTPClient.swift
+//  MockHTTPClient.swift
 //  MacMapsTests
 //
 //  Created by Brad Leege on 12/25/26.
@@ -8,7 +8,7 @@
 import Foundation
 @testable import MacMaps
 
-final class StubHTTPClient: HTTPClient {
+final class MockHTTPClient: HTTPClient {
     private(set) var requestedURLs = [URL]()
     private let result: Result<Data, Error>
 

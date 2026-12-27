@@ -13,7 +13,7 @@ import Testing
 struct GoogleMapsProviderTests {
 
     @Test func escapesReservedCharactersInTheQuery() async throws {
-        let httpClient = StubHTTPClient(returning: #"{"results": [], "status": "ZERO_RESULTS"}"#)
+        let httpClient = MockHTTPClient(returning: #"{"results": [], "status": "ZERO_RESULTS"}"#)
 
         _ = try await DefaultGoogleMapsProvider(httpClient: httpClient).geocode("A&B/C? D")
 
@@ -52,13 +52,13 @@ struct GoogleMapsProviderTests {
     }
 
     @Test func passesNetworkErrorsThrough() async {
-        let httpClient = StubHTTPClient(result: .failure(URLError(.notConnectedToInternet)))
+        let httpClient = MockHTTPClient(result: .failure(URLError(.notConnectedToInternet)))
         let provider = DefaultGoogleMapsProvider(httpClient: httpClient)
 
         await #expect(throws: URLError(.notConnectedToInternet)) { try await provider.geocode("Madison") }
     }
 
     private func makeProvider(returning json: String) -> DefaultGoogleMapsProvider {
-        DefaultGoogleMapsProvider(httpClient: StubHTTPClient(returning: json))
+        DefaultGoogleMapsProvider(httpClient: MockHTTPClient(returning: json))
     }
 }

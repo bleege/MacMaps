@@ -13,7 +13,7 @@ import Testing
 struct MapboxProviderTests {
 
     @Test func escapesReservedCharactersInTheQuery() async throws {
-        let httpClient = StubHTTPClient(returning: #"{"type": "FeatureCollection", "features": []}"#)
+        let httpClient = MockHTTPClient(returning: #"{"type": "FeatureCollection", "features": []}"#)
 
         _ = try await DefaultMapboxProvider(httpClient: httpClient).geocode("A&B/C? D")
 
@@ -60,13 +60,13 @@ struct MapboxProviderTests {
     }
 
     @Test func passesNetworkErrorsThrough() async {
-        let httpClient = StubHTTPClient(result: .failure(URLError(.notConnectedToInternet)))
+        let httpClient = MockHTTPClient(result: .failure(URLError(.notConnectedToInternet)))
         let provider = DefaultMapboxProvider(httpClient: httpClient)
 
         await #expect(throws: URLError(.notConnectedToInternet)) { try await provider.geocode("Madison") }
     }
 
     private func makeProvider(returning json: String) -> DefaultMapboxProvider {
-        DefaultMapboxProvider(httpClient: StubHTTPClient(returning: json))
+        DefaultMapboxProvider(httpClient: MockHTTPClient(returning: json))
     }
 }

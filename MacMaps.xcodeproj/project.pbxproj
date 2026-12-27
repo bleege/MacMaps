@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		04803BC670554D368F703E6A /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACAAB6C466E44D8B7252D18 /* HTTPClient.swift */; };
 		07AE83EA14CA4D849875FEAA /* PlaceSearchClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462D34E78DAB46E38F49C75C /* PlaceSearchClient.swift */; };
-		0D56BF37B035472A9BA0B7E6 /* StubHTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA9639B095A4260A52694F6 /* StubHTTPClient.swift */; };
+		0D56BF37B035472A9BA0B7E6 /* MockHTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA9639B095A4260A52694F6 /* MockHTTPClient.swift */; };
 		1FE9A32AB3E54B328E8AAD36 /* MapsServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDC1DDF9BF72473F8FA20F13 /* MapsServiceTests.swift */; };
 		4AE662BEC5C740CC952E1049 /* MapVendor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0119329A4DF6474891E3B1F4 /* MapVendor.swift */; };
 		4F34C188EA434B20BE772CA4 /* AppleMapsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAA156CD2C6A4A42A2CD96C3 /* AppleMapsProvider.swift */; };
@@ -58,7 +58,7 @@
 /* Begin PBXFileReference section */
 		0119329A4DF6474891E3B1F4 /* MapVendor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapVendor.swift; sourceTree = "<group>"; };
 		1F46DDD0F832497CB3D9695B /* AppleMapsProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleMapsProviderTests.swift; sourceTree = "<group>"; };
-		1FA9639B095A4260A52694F6 /* StubHTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StubHTTPClient.swift; sourceTree = "<group>"; };
+		1FA9639B095A4260A52694F6 /* MockHTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockHTTPClient.swift; sourceTree = "<group>"; };
 		3563DB638F5746DA88F7F599 /* MacMapsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacMapsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		462D34E78DAB46E38F49C75C /* PlaceSearchClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceSearchClient.swift; sourceTree = "<group>"; };
 		469FEC7B4A2B41208ACF80E1 /* GoogleMapsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleMapsProvider.swift; sourceTree = "<group>"; };
@@ -128,7 +128,7 @@
 			isa = PBXGroup;
 			children = (
 				DDC1DDF9BF72473F8FA20F13 /* MapsServiceTests.swift */,
-				1FA9639B095A4260A52694F6 /* StubHTTPClient.swift */,
+				1FA9639B095A4260A52694F6 /* MockHTTPClient.swift */,
 				1F46DDD0F832497CB3D9695B /* AppleMapsProviderTests.swift */,
 				9FDAABC0AD75406EBC9C950E /* GoogleMapsProviderTests.swift */,
 				86CA6CDE0B214F2EBF182650 /* MapboxProviderTests.swift */,
@@ -156,16 +156,6 @@
 				462D34E78DAB46E38F49C75C /* PlaceSearchClient.swift */,
 			);
 			path = Clients;
-			sourceTree = "<group>";
-		};
-		C2CF4C6004684783A6D95610 /* Providers */ = {
-			isa = PBXGroup;
-			children = (
-				CAA156CD2C6A4A42A2CD96C3 /* AppleMapsProvider.swift */,
-				469FEC7B4A2B41208ACF80E1 /* GoogleMapsProvider.swift */,
-				C931304B928D4ECD9B9FE541 /* MapboxProvider.swift */,
-			);
-			path = Providers;
 			sourceTree = "<group>";
 		};
 		A2380F93279916A200ED2282 /* MapVendors */ = {
@@ -248,6 +238,16 @@
 				A2E610D72757304B0061FB22 /* MacMapsApp.swift */,
 			);
 			path = MacMaps;
+			sourceTree = "<group>";
+		};
+		C2CF4C6004684783A6D95610 /* Providers */ = {
+			isa = PBXGroup;
+			children = (
+				CAA156CD2C6A4A42A2CD96C3 /* AppleMapsProvider.swift */,
+				469FEC7B4A2B41208ACF80E1 /* GoogleMapsProvider.swift */,
+				C931304B928D4ECD9B9FE541 /* MapboxProvider.swift */,
+			);
+			path = Providers;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -399,7 +399,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1FE9A32AB3E54B328E8AAD36 /* MapsServiceTests.swift in Sources */,
-				0D56BF37B035472A9BA0B7E6 /* StubHTTPClient.swift in Sources */,
+				0D56BF37B035472A9BA0B7E6 /* MockHTTPClient.swift in Sources */,
 				5DCE75B4CF4E4D56A3B0BCF2 /* AppleMapsProviderTests.swift in Sources */,
 				FDBE9AF850CF430BB79C351B /* GoogleMapsProviderTests.swift in Sources */,
 				7C68BD5876CE44E2963F765D /* MapboxProviderTests.swift in Sources */,

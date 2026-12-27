@@ -16,7 +16,7 @@ struct MapsServiceTests {
     @Test(arguments: MapVendor.allCases)
     func searchUsesOnlyTheSelectedVendorsProvider(vendor: MapVendor) async throws {
         let providers = Dictionary(uniqueKeysWithValues: MapVendor.allCases.map {
-            ($0, StubProvider(result: .success([makePlacemark(name: $0.rawValue)])))
+            ($0, MockProvider(result: .success([makePlacemark(name: $0.rawValue)])))
         })
 
         let placemarks = try await makeService(providers).searchLocations(matching: "Madison", using: vendor)
@@ -30,7 +30,7 @@ struct MapsServiceTests {
     @Test(arguments: MapVendor.allCases)
     func searchPassesProviderErrorsThrough(vendor: MapVendor) async {
         let providers = Dictionary(uniqueKeysWithValues: MapVendor.allCases.map {
-            ($0, StubProvider(result: .failure(URLError(.notConnectedToInternet))))
+            ($0, MockProvider(result: .failure(URLError(.notConnectedToInternet))))
         })
 
         await #expect(throws: URLError(.notConnectedToInternet)) {
@@ -38,7 +38,7 @@ struct MapsServiceTests {
         }
     }
 
-    private func makeService(_ providers: [MapVendor: StubProvider]) -> DefaultMapsService {
+    private func makeService(_ providers: [MapVendor: MockProvider]) -> DefaultMapsService {
         DefaultMapsService(appleMapsProvider: providers[.appleMaps]!,
                            googleMapsProvider: providers[.googleMaps]!,
                            mapboxProvider: providers[.mapbox]!)
@@ -49,7 +49,7 @@ struct MapsServiceTests {
     }
 }
 
-private final class StubProvider: AppleMapsProvider, GoogleMapsProvider, MapboxProvider {
+private final class MockProvider: AppleMapsProvider, GoogleMapsProvider, MapboxProvider {
     private(set) var queries = [String]()
     private let result: Result<[CLPlacemark], Error>
 

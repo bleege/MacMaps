@@ -13,7 +13,7 @@ import Testing
 struct AppleMapsProviderTests {
 
     @Test func sendsTheQueryAndConvertsEveryResult() async throws {
-        let searchClient = StubPlaceSearchClient(result: .success([
+        let searchClient = MockPlaceSearchClient(result: .success([
             PlaceSearchResult(name: "Capitol", latitude: 43.0747, longitude: -89.3842),
             PlaceSearchResult(name: "Airport", latitude: 43.1399, longitude: -89.3375)
         ]))
@@ -27,7 +27,7 @@ struct AppleMapsProviderTests {
     }
 
     @Test func passesSearchErrorsThrough() async {
-        let searchClient = StubPlaceSearchClient(result: .failure(URLError(.notConnectedToInternet)))
+        let searchClient = MockPlaceSearchClient(result: .failure(URLError(.notConnectedToInternet)))
 
         await #expect(throws: URLError(.notConnectedToInternet)) {
             try await DefaultAppleMapsProvider(searchClient: searchClient).geocode("Nowhere")
@@ -35,7 +35,7 @@ struct AppleMapsProviderTests {
     }
 }
 
-private final class StubPlaceSearchClient: PlaceSearchClient {
+private final class MockPlaceSearchClient: PlaceSearchClient {
     private(set) var queries = [String]()
     private let result: Result<[PlaceSearchResult], Error>
 
