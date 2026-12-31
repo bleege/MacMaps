@@ -9,7 +9,7 @@ import SwiftUI
 import MapKit
 import CoreLocation
 
-struct AppleMapsView: NSViewRepresentable {
+struct AppleMapsView: UIViewRepresentable {
 
     @Binding var region: MKCoordinateRegion
     var mapType: MKMapType
@@ -18,13 +18,13 @@ struct AppleMapsView: NSViewRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
-    func makeNSView(context: Context) -> MKMapView {
+    func makeUIView(context: Context) -> MKMapView {
         let mapView = MKMapView()
         mapView.delegate = context.coordinator
         return mapView
     }
 
-    func updateNSView(_ mapView: MKMapView, context: Context) {
+    func updateUIView(_ mapView: MKMapView, context: Context) {
         context.coordinator.apply(self, to: mapView)
     }
 

@@ -14,7 +14,7 @@ import Logging
 
 private let logger = Logger(label: "GoogleMapsView")
 
-struct GoogleMapsView: NSViewRepresentable {
+struct GoogleMapsView: UIViewRepresentable {
 
     @Binding var region: MKCoordinateRegion
     var style: MapContentViewModel.GoogleMapStyles
@@ -24,7 +24,7 @@ struct GoogleMapsView: NSViewRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator(loadedStyle: style, loadedRegion: region) }
 
-    func makeNSView(context: Context) -> WKWebView {
+    func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.userContentController.add(context.coordinator, name: "map")
         let webView = WKWebView(frame: .zero, configuration: configuration)
@@ -45,7 +45,7 @@ struct GoogleMapsView: NSViewRepresentable {
         return webView
     }
 
-    func updateNSView(_ webView: WKWebView, context: Context) {
+    func updateUIView(_ webView: WKWebView, context: Context) {
         context.coordinator.latest = self
         context.coordinator.apply(to: webView)
     }

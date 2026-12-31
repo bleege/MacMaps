@@ -6,6 +6,7 @@
 //
 
 import CoreLocation
+import MapboxMaps
 import MapKit
 import SwiftUI
 import Logging
@@ -57,26 +58,26 @@ class MapContentViewModel {
         case navigationDay = "Navigation Day"
         case navigationNight = "Navigation Night"
         
-        var styleURL: String {
+        var styleURI: StyleURI {
             switch self {
             case .standard:
-                return "mapbox://styles/mapbox/standard"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/standard")!
             case .streets:
-                return "mapbox://styles/mapbox/streets-v11"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/streets-v11")!
             case .outdoors:
-                return "mapbox://styles/mapbox/outdoors-v11"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/outdoors-v11")!
             case .light:
-                return "mapbox://styles/mapbox/light-v10"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/light-v10")!
             case .dark:
-                return "mapbox://styles/mapbox/dark-v10"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/dark-v10")!
             case .satellite:
-                return "mapbox://styles/mapbox/satellite-v9"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/satellite-v9")!
             case .satelliteStreets:
-                return "mapbox://styles/mapbox/satellite-streets-v11"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/satellite-streets-v11")!
             case .navigationDay:
-                return "mapbox://styles/mapbox/navigation-day-v1"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/navigation-day-v1")!
             case .navigationNight:
-                return "mapbox://styles/mapbox/navigation-night-v1"
+                return StyleURI(rawValue: "mapbox://styles/mapbox/navigation-night-v1")!
             }
         }
     }
