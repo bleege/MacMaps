@@ -11,7 +11,7 @@ import SwiftUI
 struct RootView: View {
            
     var body: some View {
-        VStack {
+        NavigationStack { // Mac Catalyst only shows .toolbar and .searchable inside one
             MapContentView()
         }
     }
