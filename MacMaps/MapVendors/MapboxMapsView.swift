@@ -57,7 +57,7 @@ struct MapboxMapsView: View {
 
 }
 
-private extension MKCoordinateRegion {
+extension MKCoordinateRegion {
 
     init(_ bounds: CoordinateBounds) {
         self.init(center: bounds.center,
