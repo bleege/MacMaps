@@ -13,6 +13,7 @@ Explore the world using different Map Vendors, Styles, and Data all within a nat
 * Map Styles per Map Vendor
 * Geocoding via Map Vendor
 * Multiple Windows for comparison
+* Trackpad gesture guide per Map Vendor in the Help menu
 
 ### Tech Stack
 

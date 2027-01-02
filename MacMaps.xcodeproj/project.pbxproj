@@ -42,6 +42,7 @@
 		A2F9574A2772038C005FD53B /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2F957492772038C005FD53B /* CoreLocation.framework */; platformFilter = maccatalyst; };
 		AA0000000000000000000003 /* MapboxMaps in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000002 /* MapboxMaps */; };
 		FDBE9AF850CF430BB79C351B /* GoogleMapsProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDAABC0AD75406EBC9C950E /* GoogleMapsProviderTests.swift */; };
+		AA0000000000000000000005 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* HelpView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -93,6 +94,7 @@
 		DDC1DDF9BF72473F8FA20F13 /* MapsServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapsServiceTests.swift; sourceTree = "<group>"; };
 		E60F638052A546B4B5E56574 /* MapsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapsService.swift; sourceTree = "<group>"; };
 		EACAAB6C466E44D8B7252D18 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -172,6 +174,7 @@
 		A241441330DA354F00C1BB3B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				AA0000000000000000000006 /* HelpView.swift */,
 				A2E610D92757304B0061FB22 /* RootView.swift */,
 				A207B4DE275DD0C600BE3E58 /* MapContentView.swift */,
 				A207B4E0275DD0F800BE3E58 /* MapContentViewModel.swift */,
@@ -394,6 +397,7 @@
 				A2AC988E27AA4BF6007FA38E /* GoogleMapsView.swift in Sources */,
 				A2A965BB27646CBB00EF20E8 /* MKMapType+Extensions.swift in Sources */,
 				A246384130D8B80000BE1017 /* MKCoordinateRegion+Extensions.swift in Sources */,
+				AA0000000000000000000005 /* HelpView.swift in Sources */,
 				A2E610DA2757304B0061FB22 /* RootView.swift in Sources */,
 				A207B4DF275DD0C600BE3E58 /* MapContentView.swift in Sources */,
 				A2F957482772036E005FD53B /* LocationManager.swift in Sources */,
