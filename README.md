@@ -13,6 +13,7 @@ Explore the world using different Map Vendors, Styles, and Data all within a nat
 * Map Styles per Map Vendor
 * Geocoding via Map Vendor
 * Multiple Windows for comparison
+* Trackpad gesture guide per Map Vendor in the Help menu
 
 ### Tech Stack
 
@@ -24,7 +25,6 @@ Explore the world using different Map Vendors, Styles, and Data all within a nat
 
 ### Known Issues
 
-* Google Maps uses the Google Map JavaScript API and is rendered within a `WKWebView`.  This is due to their iOS SDK not being compatible with macOS.
-* Mapbox uses the Mapbox GL JS and is rendered within a `WKWebView`.
-  * Out of date Mapbox Maps SDK for macOS is not supported on M1 Macs
-  * Mapbox iOS SDK v10 doesn't support macOS
+* Google Maps uses the Google Map JavaScript API and is rendered within a `WKWebView`.  This is due to their iOS SDK not being compatible with macOS or Mac Catalyst.
+* Mapbox uses the native Mapbox Maps SDK for iOS, which has no plain macOS build, so MacMaps is a Mac Catalyst app.
+  * Mapbox's Catalyst frameworks ship without the symlinks code signing needs; `fix-mapbox-frameworks.sh` repairs the embedded copies during the build.

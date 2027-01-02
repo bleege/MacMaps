@@ -54,8 +54,7 @@ struct MapContentView: View {
             MapboxMapsView(region: $viewModel.mapRegion,
                            style: viewModel.selectedMapboxMapStyle,
                            placemark: viewModel.searchResultPlacemark,
-                           showsUserLocation: viewModel.showUserLocation,
-                           userLocation: viewModel.userLocation)
+                           showsUserLocation: viewModel.showUserLocation)
         case .googleMaps:
             GoogleMapsView(region: $viewModel.mapRegion,
                            style: viewModel.selectedGoogleMapStyle,

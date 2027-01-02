@@ -1,5 +1,5 @@
 {
-  "originHash" : "015eaf2843d072775ff050bf2afa850b591b6ef3ec750734abea91e2cb47c3d1",
+  "originHash" : "d8a509d0660d21df42a4b3d8cf094adfa3ca16278f33f180e03d9c6446ad7a5c",
   "pins" : [
     {
       "identity" : "anycodable",
@@ -20,12 +20,48 @@
       }
     },
     {
+      "identity" : "mapbox-common-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mapbox/mapbox-common-ios.git",
+      "state" : {
+        "revision" : "17475d08319cb6fd1630328ea1752ddd6116f610",
+        "version" : "24.37.1"
+      }
+    },
+    {
+      "identity" : "mapbox-core-maps-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mapbox/mapbox-core-maps-ios.git",
+      "state" : {
+        "revision" : "4d6668fc3d1a0bc86cc4226bcd81ec76eb9f5ec2",
+        "version" : "11.37.1"
+      }
+    },
+    {
+      "identity" : "mapbox-maps-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mapbox/mapbox-maps-ios.git",
+      "state" : {
+        "revision" : "6c2f0c34131e8ea586cd0f27641a359ce8ed10cb",
+        "version" : "11.37.1"
+      }
+    },
+    {
       "identity" : "swift-log",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-log.git",
       "state" : {
         "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
         "version" : "1.18.0"
+      }
+    },
+    {
+      "identity" : "turf-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mapbox/turf-swift.git",
+      "state" : {
+        "revision" : "bede176c40528de69aef7ee3beb4c4f0177c8a31",
+        "version" : "4.1.0"
       }
     }
   ],

@@ -28,8 +28,6 @@
 		A230673E27A10D3B009D5732 /* GeoJSON in Frameworks */ = {isa = PBXBuildFile; productRef = A230673D27A10D3B009D5732 /* GeoJSON */; };
 		A2380F95279916F500ED2282 /* MapboxMapsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2380F94279916F500ED2282 /* MapboxMapsView.swift */; };
 		A2380F972799177700ED2282 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2380F962799177700ED2282 /* WebKit.framework */; platformFilter = maccatalyst; };
-		A2380F9927991A9D00ED2282 /* mapbox.html in Resources */ = {isa = PBXBuildFile; fileRef = A2380F9827991A9D00ED2282 /* mapbox.html */; };
-		A246383F30D8B7DE00BE1017 /* CLLocationCoordinate2D+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A246383E30D8B7DE00BE1017 /* CLLocationCoordinate2D+Extensions.swift */; };
 		A246384130D8B80000BE1017 /* MKCoordinateRegion+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A246384030D8B80000BE1017 /* MKCoordinateRegion+Extensions.swift */; };
 		A2808E4F2957875100605B2E /* .swiftlint.yml in Resources */ = {isa = PBXBuildFile; fileRef = A2808E4E2957875100605B2E /* .swiftlint.yml */; };
 		A2A965BB27646CBB00EF20E8 /* MKMapType+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A965BA27646CBB00EF20E8 /* MKMapType+Extensions.swift */; };
@@ -42,6 +40,9 @@
 		A2E610DC2757304D0061FB22 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A2E610DB2757304D0061FB22 /* Assets.xcassets */; };
 		A2F957482772036E005FD53B /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F957472772036E005FD53B /* LocationManager.swift */; };
 		A2F9574A2772038C005FD53B /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2F957492772038C005FD53B /* CoreLocation.framework */; platformFilter = maccatalyst; };
+		AA0000000000000000000003 /* MapboxMaps in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000002 /* MapboxMaps */; };
+		AA0000000000000000000005 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000006 /* HelpView.swift */; };
+		AA0000000000000000000007 /* MapboxMapsViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000008 /* MapboxMapsViewTests.swift */; };
 		FDBE9AF850CF430BB79C351B /* GoogleMapsProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDAABC0AD75406EBC9C950E /* GoogleMapsProviderTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -74,8 +75,6 @@
 		A21EEF502793C21B001DEF35 /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
 		A2380F94279916F500ED2282 /* MapboxMapsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapboxMapsView.swift; sourceTree = "<group>"; };
 		A2380F962799177700ED2282 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
-		A2380F9827991A9D00ED2282 /* mapbox.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = mapbox.html; sourceTree = "<group>"; };
-		A246383E30D8B7DE00BE1017 /* CLLocationCoordinate2D+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CLLocationCoordinate2D+Extensions.swift"; sourceTree = "<group>"; };
 		A246384030D8B80000BE1017 /* MKCoordinateRegion+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MKCoordinateRegion+Extensions.swift"; sourceTree = "<group>"; };
 		A272E35627CF380C004B0042 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A2808E4E2957875100605B2E /* .swiftlint.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .swiftlint.yml; sourceTree = "<group>"; };
@@ -91,6 +90,8 @@
 		A2E610E02757304D0061FB22 /* MacMaps.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacMaps.entitlements; sourceTree = "<group>"; };
 		A2F957472772036E005FD53B /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		A2F957492772038C005FD53B /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000006 /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000008 /* MapboxMapsViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapboxMapsViewTests.swift; sourceTree = "<group>"; };
 		C931304B928D4ECD9B9FE541 /* MapboxProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapboxProvider.swift; sourceTree = "<group>"; };
 		CAA156CD2C6A4A42A2CD96C3 /* AppleMapsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleMapsProvider.swift; sourceTree = "<group>"; };
 		DDC1DDF9BF72473F8FA20F13 /* MapsServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapsServiceTests.swift; sourceTree = "<group>"; };
@@ -110,6 +111,7 @@
 				A20F478E275B466A00ED7D81 /* MapKit.framework in Frameworks */,
 				A21EB14927CB532F003E2ED8 /* Contacts.framework in Frameworks */,
 				A2119FBD30DB470400E2A7F7 /* Logging in Frameworks */,
+				AA0000000000000000000003 /* MapboxMaps in Frameworks */,
 				A21EB14A27CB5337003E2ED8 /* Intents.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -128,6 +130,7 @@
 			isa = PBXGroup;
 			children = (
 				DDC1DDF9BF72473F8FA20F13 /* MapsServiceTests.swift */,
+				AA0000000000000000000008 /* MapboxMapsViewTests.swift */,
 				1FA9639B095A4260A52694F6 /* MockHTTPClient.swift */,
 				1F46DDD0F832497CB3D9695B /* AppleMapsProviderTests.swift */,
 				9FDAABC0AD75406EBC9C950E /* GoogleMapsProviderTests.swift */,
@@ -163,7 +166,6 @@
 			children = (
 				A2C81E512765C1C9005EBB73 /* AppleMapsView.swift */,
 				A2380F94279916F500ED2282 /* MapboxMapsView.swift */,
-				A2380F9827991A9D00ED2282 /* mapbox.html */,
 				A2AC988D27AA4BF6007FA38E /* GoogleMapsView.swift */,
 				A2AC988F27AA4D88007FA38E /* google-maps.html */,
 				A2B48D9427B235C0002EA5B0 /* GoogleMapsGeocodingResponse.swift */,
@@ -175,6 +177,7 @@
 		A241441330DA354F00C1BB3B /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				AA0000000000000000000006 /* HelpView.swift */,
 				A2E610D92757304B0061FB22 /* RootView.swift */,
 				A207B4DE275DD0C600BE3E58 /* MapContentView.swift */,
 				A207B4E0275DD0F800BE3E58 /* MapContentViewModel.swift */,
@@ -198,7 +201,6 @@
 			isa = PBXGroup;
 			children = (
 				A2A965BA27646CBB00EF20E8 /* MKMapType+Extensions.swift */,
-				A246383E30D8B7DE00BE1017 /* CLLocationCoordinate2D+Extensions.swift */,
 				A246384030D8B80000BE1017 /* MKCoordinateRegion+Extensions.swift */,
 			);
 			path = Extensions;
@@ -278,6 +280,7 @@
 				A2E610D12757304B0061FB22 /* Frameworks */,
 				A2E610D22757304B0061FB22 /* Resources */,
 				A2808E4D295785E100605B2E /* ShellScript */,
+				AA0000000000000000000004 /* Fix Mapbox Frameworks */,
 			);
 			buildRules = (
 			);
@@ -287,6 +290,7 @@
 			packageProductDependencies = (
 				A230673D27A10D3B009D5732 /* GeoJSON */,
 				A2119FBC30DB470400E2A7F7 /* Logging */,
+				AA0000000000000000000002 /* MapboxMaps */,
 			);
 			productName = MacMaps;
 			productReference = A2E610D42757304B0061FB22 /* MacMaps.app */;
@@ -322,6 +326,7 @@
 			packageReferences = (
 				A230673C27A10D3B009D5732 /* XCRemoteSwiftPackageReference "GeoJSON" */,
 				A2119FBB30DB470400E2A7F7 /* XCRemoteSwiftPackageReference "swift-log" */,
+				AA0000000000000000000001 /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */,
 			);
 			productRefGroup = A2E610D52757304B0061FB22 /* Products */;
 			projectDirPath = "";
@@ -341,7 +346,6 @@
 				A2808E4F2957875100605B2E /* .swiftlint.yml in Resources */,
 				A2E610DC2757304D0061FB22 /* Assets.xcassets in Resources */,
 				A2AC989027AA4D88007FA38E /* google-maps.html in Resources */,
-				A2380F9927991A9D00ED2282 /* mapbox.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -365,6 +369,21 @@
 			shellPath = /bin/sh;
 			shellScript = "export PATH=\"$PATH:/opt/homebrew/bin\"\nif which swiftlint > /dev/null; then\n  swiftlint\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
 		};
+		AA0000000000000000000004 /* Fix Mapbox Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Fix Mapbox Frameworks";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"$SRCROOT/fix-mapbox-frameworks.sh\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -381,12 +400,12 @@
 				A2AC988E27AA4BF6007FA38E /* GoogleMapsView.swift in Sources */,
 				A2A965BB27646CBB00EF20E8 /* MKMapType+Extensions.swift in Sources */,
 				A246384130D8B80000BE1017 /* MKCoordinateRegion+Extensions.swift in Sources */,
+				AA0000000000000000000005 /* HelpView.swift in Sources */,
 				A2E610DA2757304B0061FB22 /* RootView.swift in Sources */,
 				A207B4DF275DD0C600BE3E58 /* MapContentView.swift in Sources */,
 				A2F957482772036E005FD53B /* LocationManager.swift in Sources */,
 				9E58648D60874927A95C2AFA /* MapsService.swift in Sources */,
 				04803BC670554D368F703E6A /* HTTPClient.swift in Sources */,
-				A246383F30D8B7DE00BE1017 /* CLLocationCoordinate2D+Extensions.swift in Sources */,
 				A207B4E1275DD0F800BE3E58 /* MapContentViewModel.swift in Sources */,
 				A2C81E522765C1C9005EBB73 /* AppleMapsView.swift in Sources */,
 				A2380F95279916F500ED2282 /* MapboxMapsView.swift in Sources */,
@@ -399,6 +418,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1FE9A32AB3E54B328E8AAD36 /* MapsServiceTests.swift in Sources */,
+				AA0000000000000000000007 /* MapboxMapsViewTests.swift in Sources */,
 				0D56BF37B035472A9BA0B7E6 /* MockHTTPClient.swift in Sources */,
 				5DCE75B4CF4E4D56A3B0BCF2 /* AppleMapsProviderTests.swift in Sources */,
 				FDBE9AF850CF430BB79C351B /* GoogleMapsProviderTests.swift in Sources */,
@@ -424,7 +444,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.leege.MacMapsTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacMaps.app/Contents/MacOS/MacMaps";
@@ -468,6 +488,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = 98VS3NV9WE;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -486,17 +507,21 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = macosx;
+				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 6;
 			};
 			name = Debug;
 		};
@@ -537,6 +562,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_TEAM = 98VS3NV9WE;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -549,16 +575,20 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				SDKROOT = macosx;
+				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 6;
 			};
 			name = Release;
 		};
@@ -583,11 +613,11 @@
 				INFOPLIST_KEY_NSContactsUsageDescription = "";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MacMaps uses this to show your location on the map.";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.leege.MacMaps;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -617,11 +647,11 @@
 				INFOPLIST_KEY_NSContactsUsageDescription = "";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MacMaps uses this to show your location on the map.";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.leege.MacMaps;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -637,7 +667,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.leege.MacMapsTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacMaps.app/Contents/MacOS/MacMaps";
@@ -693,6 +723,14 @@
 				version = 0.6.1;
 			};
 		};
+		AA0000000000000000000001 /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mapbox/mapbox-maps-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 11.37.1;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -705,6 +743,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A230673C27A10D3B009D5732 /* XCRemoteSwiftPackageReference "GeoJSON" */;
 			productName = GeoJSON;
+		};
+		AA0000000000000000000002 /* MapboxMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000001 /* XCRemoteSwiftPackageReference "mapbox-maps-ios" */;
+			productName = MapboxMaps;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

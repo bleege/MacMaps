@@ -27,5 +27,28 @@ struct MacMapsApp: App {
         WindowGroup {
             RootView()
         }
+        .commands {
+            HelpCommands()
+        }
+
+        // Opened with a value so choosing Help again reuses the open window.
+        WindowGroup("MacMaps Help", id: "help", for: Int.self) { _ in
+            HelpView()
+        }
     }
+}
+
+private struct HelpCommands: Commands {
+
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some Commands {
+        CommandGroup(replacing: .help) {
+            Button("MacMaps Help") {
+                openWindow(id: "help", value: 0)
+            }
+            .keyboardShortcut("?")
+        }
+    }
+
 }
